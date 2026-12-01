@@ -109,10 +109,12 @@
       const data = await rpc('advent_calendar_read', {});
       if (request !== readRequest) return false;
       if (!data || !['reader', 'editor'].includes(data.role) || !Array.isArray(data.letters) || data.letters.length !== 24) throw new Error('Calendar unavailable');
+      const firstRead = calendarData === null;
       calendarData = data;
       byId('feedback').hidden = true;
       renderCalendar();
       if (dialog.open && editor.hidden && !saving) showMessage();
+      if (firstRead) openLinkedDay();
       scheduleRefresh();
       return true;
     } catch (error) {
@@ -133,6 +135,19 @@
     const letter = getLetter(selectedDay);
     byId('letter-body').textContent = letter.message || 'This envelope is waiting for a message.';
     byId('edit-toggle').hidden = !canEdit();
+  }
+
+  function openLinkedDay() {
+    const rawDay = new URLSearchParams(location.search).get('day');
+    if (!/^(?:0?[1-9]|1\d|2[0-4])$/.test(rawDay ?? '')) return;
+    const day = Number(rawDay);
+    const door = doors.querySelector(`[data-day="${day}"]`);
+    if (!door) return;
+    if (door.disabled) {
+      feedback('This envelope is still sealed.', `Your letter opens on ${day} December at midnight in Spain.`);
+      return;
+    }
+    openLetter(day, door);
   }
 
   function openLetter(day, opener) {
