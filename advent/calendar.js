@@ -50,18 +50,58 @@
   const getLetter = (day) => calendarData.letters.find((letter) => letter.day === day);
   const canEdit = () => calendarData?.role === 'editor';
 
+  // Motif, pocket fabric, numeral thread, and number position follow the sewn calendar.
+  const pockets = [
+    ['Spruce sampler', 'red', 'green', 'bottom', 'center'],
+    ['Long Christmas stocking', 'olive', 'red', 'top', 'end'],
+    ['Reindeer face', 'red', 'gold', 'top', 'center'],
+    ['Red mitten', 'olive', 'red', 'bottom', 'center'],
+    ['Christmas tree with a gold garland', 'red', 'green', 'top', 'start'],
+    ['Robin in a Santa hat', 'olive', 'gold', 'top', 'end'],
+    ['Golden bell with a green bow', 'red', 'green', 'bottom', 'center'],
+    ['Father Christmas', 'olive', 'red', 'top', 'center'],
+    ['Blue snowflake', 'red', 'gold', 'bottom', 'start'],
+    ['Wrapped striped sweet', 'olive', 'red', 'bottom', 'end'],
+    ['Tartan present', 'red', 'gold', 'bottom', 'center'],
+    ['Little red stocking', 'olive', 'red', 'bottom', 'start'],
+    ['Reindeer sampler', 'red', 'green', 'top', 'center'],
+    ['Snowman in a red scarf', 'olive', 'gold', 'top', 'end'],
+    ['Gingerbread man', 'red', 'green', 'bottom', 'center'],
+    ['Red star', 'olive', 'red', 'top', 'center'],
+    ['Nordic reindeer', 'red', 'gold', 'top', 'end'],
+    ['Golden bauble', 'olive', 'gold', 'top', 'center'],
+    ['Snowflake mitten sampler', 'red', 'green', 'bottom', 'center'],
+    ['Sage Christmas tree', 'olive', 'red', 'top', 'center'],
+    ['Red snowflake sampler', 'red', 'gold', 'bottom', 'center'],
+    ['Bell with holly', 'olive', 'green', 'bottom', 'end'],
+    ['Wreath with a red bow', 'olive', 'red', 'bottom', 'center'],
+    ['Christmas Eve reindeer', 'red', 'gold', 'bottom', 'center']
+  ];
+
+  const artPath = (day) => `art/day-${String(day).padStart(2, '0')}.webp`;
+
   function makeDoor(day) {
+    const [motif, fabric, thread, edge, align] = pockets[day - 1];
     const button = document.createElement('button');
     button.className = 'door';
     button.type = 'button';
-    button.dataset.day = day;
-    for (const name of ['fold', 'seal', 'number', 'state']) {
-      const part = document.createElement('span');
-      part.className = `door-${name}`;
-      if (name === 'fold' || name === 'seal') part.setAttribute('aria-hidden', 'true');
-      button.append(part);
-    }
-    button.querySelector('.door-number').textContent = String(day).padStart(2, '0');
+    Object.assign(button.dataset, { day, fabric, thread, edge, align });
+
+    const image = document.createElement('img');
+    image.className = 'pocket-art';
+    image.src = artPath(day);
+    image.alt = '';
+    image.width = image.height = 320;
+    image.decoding = 'async';
+    image.loading = day <= 5 ? 'eager' : 'lazy';
+
+    const number = document.createElement('span');
+    number.className = 'door-number';
+    number.textContent = day;
+    const state = document.createElement('span');
+    state.className = 'door-state';
+    button.append(image, number, state);
+    button.title = motif;
     button.addEventListener('click', () => openLetter(day, button));
     doors.append(button);
     return button;
@@ -76,7 +116,7 @@
     todayButton.hidden = !shortcutDay;
     const isToday = latest && dayDate(latest.day) === today;
     todayButton.textContent = isEditor ? (isToday ? 'Preview today’s letter' : 'Preview a letter') : (isToday ? 'Open today’s letter' : 'Open the latest letter');
-    intro.textContent = isEditor ? 'Matt, this is your private writing desk. Choose any envelope to preview or edit the letter inside.' : readerIntro;
+    intro.textContent = isEditor ? 'Matt, this is your private writing desk. Choose any pocket to preview or edit the letter inside.' : readerIntro;
     byId('calendar-title').textContent = isEditor ? 'Your writing desk' : 'Your letters';
     byId('calendar-status').textContent = isEditor
       ? `${released.length} of 24 available to Cara`
@@ -90,7 +130,7 @@
       button.disabled = !available && !isEditor;
       button.dataset.state = state;
       button.querySelector('.door-state').textContent = label;
-      button.setAttribute('aria-label', `${day} December, ${label}`);
+      button.setAttribute('aria-label', `${day} December, ${pockets[day - 1][0]}, ${label}`);
     }
     calendar.hidden = false;
   }
@@ -161,6 +201,7 @@
     lastOpener = opener;
     selectedDay = day;
     byId('letter-date').textContent = `${day} December 2026`;
+    byId('letter-art').src = artPath(day);
     editStatus.textContent = '';
     editor.hidden = true;
     showMessage();
