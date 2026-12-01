@@ -13,7 +13,7 @@ self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
-  const privatePath = url.pathname.includes("planner") || url.pathname.includes("rsvp") || url.pathname.includes("check-in") || url.pathname.includes("license") || url.pathname.endsWith("config.js");
+  const privatePath = url.pathname.startsWith("/advent/") || url.pathname.includes("planner") || url.pathname.includes("rsvp") || url.pathname.includes("check-in") || url.pathname.includes("license") || url.pathname.endsWith("config.js");
   if (url.origin !== self.location.origin || privatePath || url.search) return;
   const networkRequest = request.mode === "navigate" || request.destination === "document" || url.pathname === "/" || url.pathname.endsWith(".html")
     ? new Request(request, { cache: "reload" })
