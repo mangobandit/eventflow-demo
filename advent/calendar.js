@@ -4,6 +4,8 @@
   const byId = (id) => document.getElementById(id);
   const intro = byId('intro');
   const readerIntro = intro.textContent;
+  const letterTitle = byId('letter-title');
+  const defaultGreeting = letterTitle.textContent;
   const calendar = byId('calendar');
   const todayButton = byId('today-button');
   const doors = byId('doors');
@@ -133,7 +135,10 @@
 
   function showMessage() {
     const letter = getLetter(selectedDay);
-    byId('letter-body').textContent = letter.message || 'This envelope is waiting for a message.';
+    const message = letter.message || '';
+    const greeting = /^([^\r\n]{1,79},)[ \t]*\r?\n(?:[ \t]*\r?\n)+/.exec(message);
+    letterTitle.textContent = greeting ? greeting[1] : defaultGreeting;
+    byId('letter-body').textContent = (greeting ? message.slice(greeting[0].length) : message) || 'This envelope is waiting for a message.';
     byId('edit-toggle').hidden = !canEdit();
   }
 
@@ -193,6 +198,7 @@
     saving = false;
     byId('save').disabled = false;
     draft.readOnly = false;
+    letterTitle.textContent = defaultGreeting;
     byId('letter-body').textContent = '';
     draft.value = '';
     initialText = '';
