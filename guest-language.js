@@ -4,6 +4,8 @@
   const translations = window.MXC_GUEST_ES || {};
   const storageKey = "mxc-guest-language";
   const buttons = [...document.querySelectorAll("[data-language]")];
+  const giftRequest = document.querySelector(".gift-request");
+  const englishGiftUrl = giftRequest?.href;
   const textOriginals = new WeakMap();
   const attributeOriginals = new WeakMap();
   const excluded = "script, style, noscript, [translate='no'], input, textarea";
@@ -59,6 +61,7 @@
     if (next !== "en" && next !== "es") return;
     language = next;
     document.documentElement.lang = language;
+    if (giftRequest) giftRequest.href = language === "es" ? giftRequest.dataset.esHref : englishGiftUrl;
     document.title = language === "es" ? "Matt & Cara · Guía para invitados" : "Matt & Cara · Wedding Guest Guide";
     document.querySelector('meta[name="description"]')?.setAttribute("content", language === "es"
       ? "Guía para los invitados a las bodas de Matt y Cara en España y Sudáfrica en 2026."
