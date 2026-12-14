@@ -53,10 +53,6 @@
       answer: "The wedding has a country/Rodeo feel and is planned as an outdoor celebration. If the weather turns, there will be cover under a tent or suitable shelter so the day can keep flowing comfortably."
     },
     {
-      test: /gift|gifts|cash|eft|bank|banking|present|registry/i,
-      answer: "Your presence is the main thing. If you would like to give a gift, a cash or EFT contribution is most helpful and very appreciated. We can accept EUR or ZAR; please message Matt or Cara privately for banking details."
-    },
-    {
       test: /timing|times|schedule|late|start|ceremony time|what time/i,
       answer: "For both weddings, guest arrival is 16:15 to 16:40, guests are seated from 16:45, and the ceremony runs from 17:00 to 17:20. Drinks reception and canapes run from 17:20 to 18:45, dinner and speeches run from 19:00 to 21:00, cake cutting is from 21:00, the first dance is at 22:00, and drinks and dancing continue until 01:00."
     },

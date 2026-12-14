@@ -13,7 +13,7 @@ window.addEventListener("load", () => {
   const isPlanner = document.body.classList.contains("planner-site");
   if (!isGuest && !isPlanner) return;
 
-  const ASSET_VERSION = "20260913-guest-copy";
+  const ASSET_VERSION = isGuest ? "20261214-gift-chat" : "20260913-guest-copy";
 
   function versioned(src) {
     if (/^https?:\/\//i.test(src)) return src;

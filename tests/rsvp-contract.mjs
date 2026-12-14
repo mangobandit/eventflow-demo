@@ -273,7 +273,7 @@ assert.doesNotMatch(access, /const\s+(?:PIN|PASSWORD)\s*=\s*["']\d{4}["']/i, "th
 assert.doesNotMatch(access, /estimated:\s*\d{3,}|quote_amount:\s*\d{3,}|title:\s*"Spain venue"|name:\s*"Finca Mesa/i, "browser-mode fallback must not ship private budget or vendor seed data");
 assert.match(sw, /pathname\.includes\("rsvp"\)/);
 assert.match(sw, /url\.search/);
-assert.match(sw, /mxc-guest-v25/);
+assert.match(sw, /mxc-guest-v26/);
 assert.match(sw, /new Request\(request, \{ cache: "reload" \}\)/);
 assert.match(sw, /style\.css\?v=20261214-gifts/);
 assert.match(sw, /guest\.js\?v=20261214-gifts/);
@@ -396,6 +396,14 @@ for (const chatEndpoint of ["", "https://example.test/chat"]) {
     assert.equal(await context.reply(question), transportAnswer, question);
   }
   assert.equal(remoteCalls, 0, "transport answers must not be overridden by a remote endpoint");
+  for (const question of ["What gifts should I bring?", "Honeymoon fund", "¿Cómo puedo hacer un regalo?", "Bank details"]) {
+    assert.equal(await context.reply(question), giftAnswer, question);
+  }
+  const hongKongReply = await context.reply("Can I send HKD?");
+  assert.match(hongKongReply, /choose EUR as the receiving currency/);
+  assert.match(spanish[hongKongReply], /EUR como moneda de destino/);
+  assert.equal(remoteCalls, 0, "gift requests should use the local guide");
+  assert.doesNotMatch(familyChat, /We can accept EUR or ZAR/);
   const ordinaryReply = await context.reply("What are the ceremony times?");
   if (chatEndpoint) assert.equal(ordinaryReply, "Remote answer");
   else {
