@@ -3,12 +3,12 @@
   "name": "Our Place",
   "short_name": "Our Place",
   "lang": "en",
-  "description": "Shared calendars, groceries, tasks, spending and home projects.",
+  "description": "Plan your day, check in on habits and manage your shared home.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "theme_color": "#264332",
-  "background_color": "#F7F5EE",
+  "theme_color": "#A63868",
+  "background_color": "#F9F5F5",
   "categories": [
     "productivity",
     "lifestyle"

@@ -1,14 +1,15 @@
-const CACHE = 'our-place-shell-28e82c54b01ebb';
+const CACHE = 'our-place-shell-0a0c109b55054d';
 const FILES = new Set([
   "/index.html",
   "/manifest.webmanifest",
-  "/_expo/static/js/web/entry-3a1fb3905999fe8b463f5fa0e0205d75.js",
-  "/_expo/static/js/web/index-49c3a23318dfbc17243321379cfac320.js",
-  "/_expo/static/js/web/index-c2d0c49bdb157d1a107bdd4cef206977.js",
+  "/_expo/static/js/web/entry-4a01dd8b612e78b27c676d0dae26abe0.js",
+  "/_expo/static/js/web/index-6a5afee093054285edd45f2ad7e64cd7.js",
+  "/_expo/static/js/web/index-92898e2013e3ed4901dccad39a2e1739.js",
   "/assets/assets/courtyard.3f50e371b5f81cc7cf12b32a1077f4d1.jpg",
+  "/assets/assets/luna.8c5f2dec5cb92ecddb6f52a7829c78a9.png",
   "/assets/our-place-vendor/@expo-google-fonts/dm-sans/400Regular/DMSans_400Regular.74f9bb7405caec741a24db735b2c5733.ttf",
   "/assets/our-place-vendor/@expo-google-fonts/dm-sans/600SemiBold/DMSans_600SemiBold.b68921520b1d885dd7f854427cde3e82.ttf",
-  "/assets/our-place-vendor/@expo-google-fonts/fraunces/500Medium/Fraunces_500Medium.d1acf82088f232372c997dbadbc3f405.ttf",
+  "/assets/our-place-vendor/@expo-google-fonts/dm-sans/700Bold/DMSans_700Bold.7a6c1a2c6196d4d0e617b57adb997b3b.ttf",
   "/assets/our-place-vendor/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Feather.ca4b48e04dc1ce10bfbddb262c8b835f.ttf",
   "/assets/our-place-vendor/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png",
   "/assets/our-place-vendor/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png",
