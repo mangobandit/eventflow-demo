@@ -1,25 +1,67 @@
-const CACHE = "mxc-guest-v26";
-const PUBLIC_ASSETS = ["/guest-language.css?v=20260920", "/guest-translations.js?v=20261214-gift-chat", "/guest-language.js?v=20261214-gifts", "/", "/index.html", "/style.css?v=20261214-gifts", "/style-core.css?v=20260704-mission-house-gallery", "/guest-layout.css?v=20261214-gifts", "/responsive.css?v=20260630-accommodation-layout", "/brand.css", "/brand-hero.css?v=20260630-header-photo-2", "/wedding-chat.css", "/guest.js?v=20261214-gifts", "/guest-children-note.js", "/assets/invitation-picture.jpg", "/manifest.webmanifest", "/icon.svg"];
+const CACHE = 'our-place-shell-90cdc106a04344';
+const FILES = new Set([
+  "/index.html",
+  "/manifest.webmanifest",
+  "/_expo/static/js/web/entry-1889b5eea8619ff67570388130be0d02.js",
+  "/_expo/static/js/web/index-49c3a23318dfbc17243321379cfac320.js",
+  "/_expo/static/js/web/index-c2d0c49bdb157d1a107bdd4cef206977.js",
+  "/assets/assets/courtyard.3f50e371b5f81cc7cf12b32a1077f4d1.jpg",
+  "/assets/our-place-vendor/@expo-google-fonts/dm-sans/400Regular/DMSans_400Regular.74f9bb7405caec741a24db735b2c5733.ttf",
+  "/assets/our-place-vendor/@expo-google-fonts/dm-sans/600SemiBold/DMSans_600SemiBold.b68921520b1d885dd7f854427cde3e82.ttf",
+  "/assets/our-place-vendor/@expo-google-fonts/fraunces/500Medium/Fraunces_500Medium.d1acf82088f232372c997dbadbc3f405.ttf",
+  "/assets/our-place-vendor/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Feather.ca4b48e04dc1ce10bfbddb262c8b835f.ttf",
+  "/assets/our-place-vendor/expo-router/assets/arrow_down.017bc6ba3fc25503e5eb5e53826d48a8.png",
+  "/assets/our-place-vendor/expo-router/assets/error.d1ea1496f9057eb392d5bbf3732a61b7.png",
+  "/assets/our-place-vendor/expo-router/assets/file.19eeb73b9593a38f8e9f418337fc7d10.png",
+  "/assets/our-place-vendor/expo-router/assets/forward.d8b800c443b8972542883e0b9de2bdc6.png",
+  "/assets/our-place-vendor/expo-router/assets/pkg.ab19f4cbc543357183a20571f68380a3.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/back-icon-mask.0a328cd9c1afd0afe8e3b1ec5165b1b4.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/back-icon.35ba0eaec5a4f5ed12ca16fabeae451d.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@2x.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@3x.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/clear-icon.c94f6478e7ae0cdd9f15de1fcb9e5e55@4x.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@2x.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@3x.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/close-icon.808e1b1b9b53114ec2838071a7e6daa7@4x.png",
+  "/assets/our-place-vendor/expo-router/assets/react-navigation/elements/search-icon.286d67d3f74808a60a78d3ebf1a5fb57.png",
+  "/assets/our-place-vendor/expo-router/assets/sitemap.412dd9275b6b48ad28f5e3d81bb1f626.png",
+  "/assets/our-place-vendor/expo-router/assets/unmatched.20e71bdf79e3a97bf55fd9e164041578.png",
+  "/our-place/icon-180.png",
+  "/our-place/icon-192.png",
+  "/our-place/icon-32.png",
+  "/our-place/icon-512.png",
+  "/our-place/launch.js"
+]);
+const ROUTES = new Set(['/', '/index.html', '/calendar', '/calendar/']);
 
-self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PUBLIC_ASSETS)).then(() => self.skipWaiting()));
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(Array.from(FILES, path => new Request(path, { cache: 'reload', credentials: 'omit' })));
+    await self.skipWaiting();
+  })());
 });
-
-self.addEventListener("activate", (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)))).then(() => self.clients.claim()));
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key !== CACHE && (key.startsWith('our-place-shell-') || key.startsWith('mxc-guest-v'))) {
+        await caches.delete(key);
+      }
+    }
+    await self.clients.claim();
+  })());
 });
-
-self.addEventListener("fetch", (event) => {
+self.addEventListener('fetch', event => {
   const request = event.request;
-  if (request.method !== "GET") return;
   const url = new URL(request.url);
-  const privatePath = url.pathname.startsWith("/advent/") || url.pathname.includes("planner") || url.pathname.includes("rsvp") || url.pathname.includes("check-in") || url.pathname.includes("license") || url.pathname.endsWith("config.js");
-  if (url.origin !== self.location.origin || privatePath || url.search) return;
-  const networkRequest = request.mode === "navigate" || request.destination === "document" || url.pathname === "/" || url.pathname.endsWith(".html")
-    ? new Request(request, { cache: "reload" })
-    : request;
-  event.respondWith(fetch(networkRequest).then((response) => {
-    if (response.ok) caches.open(CACHE).then((cache) => cache.put(request, response.clone()));
-    return response;
-  }).catch(() => caches.match(request).then((cached) => cached || caches.match("/index.html"))));
+  if (request.method !== 'GET' || url.origin !== self.location.origin || url.search ||
+      request.headers.has('authorization') || request.headers.has('range')) return;
+  if (request.mode === 'navigate' && ROUTES.has(url.pathname)) {
+    event.respondWith(fetch(request, { cache: 'no-cache' }).catch(async () =>
+      (await caches.match('/index.html', { cacheName: CACHE })) || Response.error()));
+  } else if (FILES.has(url.pathname) && url.pathname !== '/index.html') {
+    event.respondWith(caches.match(request, { cacheName: CACHE }).then(hit => hit || fetch(request)));
+  }
 });

@@ -1,12 +1,30 @@
 {
-  "name": "Matt & Cara Wedding Guest Guide",
-  "short_name": "M × C Wedding",
-  "description": "Guest travel and celebration guide for Matt and Cara's weddings in Spain and South Africa.",
+  "id": "/our-place",
+  "name": "Our Place",
+  "short_name": "Our Place",
+  "lang": "en",
+  "description": "Shared calendars, groceries, tasks, spending and home projects.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#f6f0e6",
-  "theme_color": "#303a2d",
+  "theme_color": "#264332",
+  "background_color": "#F7F5EE",
+  "categories": [
+    "productivity",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    {
+      "src": "/our-place/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/our-place/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }

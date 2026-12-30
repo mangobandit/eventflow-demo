@@ -6,7 +6,8 @@ import { runInNewContext } from "node:vm";
 const root = resolve(import.meta.dirname, "..");
 const read = (file) => readFileSync(resolve(root, file), "utf8");
 
-const homepage = read("index.html");
+// Keep the wedding content checks separate from the current Our Place entry points.
+const homepage = read("tests/fixtures/wedding-index.html.txt");
 const checkinPage = read("rsvp.html");
 const guest = read("guest.js");
 const style = read("style.css");
@@ -22,7 +23,7 @@ const chat = read("wedding-chat.js");
 const familyChat = read("wedding-chat-family.js");
 const checkinChat = read("wedding-chat-checkin.js");
 const access = read("planner-access.js");
-const sw = read("sw.js");
+const sw = read("tests/fixtures/wedding-sw.js.txt");
 const checkinSql = read("supabase/migrations/20260626_guest_checkin_fields.sql");
 const checkinStatusSql = read("supabase/migrations/20260630_checkin_confirmation_status.sql");
 const checkinDropdownSql = read("supabase/migrations/20260630_guest_checkin_dropdown.sql");

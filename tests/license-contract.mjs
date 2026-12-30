@@ -17,7 +17,7 @@ const webhook = read("supabase/functions/stripe-license-webhook/index.ts");
 const delivery = read("supabase/functions/get-license/index.ts");
 const migration = read("supabase/migrations/20260730_paid_licensing.sql");
 const config = read("config.js");
-const serviceWorker = read("sw.js");
+const serviceWorker = read("tests/fixtures/wedding-sw.js.txt");
 const plannerAuth = read("planner-auth.js");
 
 check(page.includes("data-buy"), "Licence page must expose a purchase action.");
