@@ -1,62 +1,153 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const areas = [
-  ['house','The main house','Four bedrooms',[55,40],[360,430],
-   'Keep all four bedrooms and bring the kitchen, dining table and lounge closer together. The porch stays as a shady second sitting room. The floor plan tests a small en suite. Verify the walls and drains first.',
-   [['living','Living room'],['kitchen','Kitchen'],['porch','Porch'],['suite','Bedroom'],['bath','Bathroom'],['house-plan.png','Floor plan']]],
-  ['braai','Braai terrace','Table for eight',[60,53],[-106,520],
-   'Put the charcoal braai and prep counter at the edge of the courtyard. Pull a canvas shade over the long table, leaving an open path from the porch to the pool. Check fire restrictions and flue clearances before installation.',
-   [['court','Courtyard'],['braai','Braai'],['court-plan.png','Terrace plan']]],
-  ['pool','Pool & sundeck','Existing pool',[56,65],[-106,634],
-   'Keep the curved pool entry and wrap the paving around to a bench in the shade. Put the sunbeds along the wall so the route to the outdoor dining table stays clear. Check the existing WC and shower positions on site.',
-   [['pool','Poolside'],['lawn','From the lawn'],['court-plan.png','Pool plan']]],
-  ['lawn','The open lawn','Garden side',[31,60],[-106,750],
-   'Leave the front garden open for the dog, long lunches and a clear view back towards the house. Keep the vehicle route on the far edge and use the olive trees for shade.',
-   [['lawn','From the lawn'],['pool','Pool edge']]],
-  ['office','Garden office','Prefab  ·  6 × 4 m',[71,14],[360,155],
-   'A hedge separates this timber prefab from Cara’s container. Park on the shared gravel court and walk the last few metres to the office. Three 160 × 80 cm desks fit along one wall, with room for a Studio Display at each seat.',
-   [['prefab','Garden view'],['office','Three desks'],['office-plan.svg','Floor plan']]],
-  ['workshop','Matt’s workshop','Two bays  ·  8 × 7 m',[36,14],[-106,136],
-   'Give the 4×4 and the Seven separate doors onto the gravel court. A continuous rear bench keeps tools within reach of both bays. Check actual vehicle lengths, door heights and working clearances before fixing the footprint.',
-   [['garage','Inside'],['arrival','Loading court'],['workshop-plan.svg','Floor plan']]],
-  ['container','Cara’s storage','20 ft  ·  6.06 × 2.44 m',[53,14],[360,54],
-   'Set the container beside the workshop with both doors facing the loading court. Keep frequently used décor by the doors, deeper shelving on one side and a clear trolley route. Specify ventilation and moisture control for fabrics.',
-   [['store','Inside'],['arrival','Loading side'],['workshop-plan.svg','Floor plan']]],
-  ['loading','Loading court','Proposed  ·  12.5 × 6 m',[40,22],[-106,227],
-   'Add a shared loading area in front of the workshop and the container. A new drive from the side gate could bring the tractor or a van here without passing the pool. Check the turning circle, ground conditions and crane reach before ordering.',
-   [['arrival','Loading court'],['workshop-plan.svg','Doors & access'],['site-tractor.svg','Access plan']]],
-  ['store','Rear store','About 40 m²',[76,32],[360,321],
-   'Moving the office into its own prefab keeps the existing outbuilding available for bulky décor, bikes and seasonal items. The new container beside the workshop would handle frequent collections, keeping traffic away from the pool.',
-   [['outbuilding','Rear building'],['garden','Garden approach']]],
-  ['orchard','Orchard & beds','Behind the house',[47,5],[-106,39],
-   'Keep the fruit trees together behind the house, with raised beds on the far boundary. Leave space for a wheelbarrow and a short path back to the kitchen. Confirm the sunniest spot before moving any beds.',
-   [['garden','Kitchen garden'],['outbuilding','Beside the store']]],
-  ['gate','The side gate','Second access  ·  Unpaved today',[18,39],[-106,335],
-   'The side gate currently opens onto unpaved ground. A new gravel drive could take the tractor, cars and deliveries to the shared court. If this becomes the main entrance, park here and walk to the house. Keep the original drive for guests.',
-   [['gate','Gate view'],['site-tractor.svg','New drive'],['site.svg','No drive'],['arrival','Destination']]],
-  ['entry','The main entrance','Lane side  ·  Existing drive',[87,90],[360,813],
-   'Keep the original entrance off the lane for the house. Its paved drive reaches the courtyard beside the pool. Using the second gate for deliveries would avoid running workshop traffic past the braai and the sunbeds.',
-   [['drive','Main drive'],['lawn','Garden side'],['gate','Second gate']]]
+ ['house','The main house','Four bedrooms · One family bath',[55,40],[360,430],
+  'The round table sits between the lounge and kitchen. A broad arch keeps everyone in sight while the glazed porch gives guests a quieter place to sit. Keep all four bedrooms and use the garden studio for work.',
+  [['lounge','Lounge'],['dining','Dining'],['oak','Kitchen'],['porch','Porch'],['suite','Main bedroom'],['guest','Guest room'],['bath','Bathroom'],['house-v2.svg','Floor plan']]],
+ ['braai','The braai terrace','Charcoal · Table for eight',[35,55],[-106,520],
+  'An adjustable charcoal braai stands on open stone paving. The timber pergola shades dinner for eight. A separate serving counter holds the sink and drinks fridge, leaving a clear path between the porch and pool.',
+  [['terrace','Terrace'],['coals','Coal control'],['garden-pool','From the pool'],['terrace-v3.svg','Layout']]],
+ ['pool','The pool garden','Existing pool · New terrace',[56,65],[-106,634],
+  'Keep the pool where it is. Group the loungers along one side so the steps and the route from the house stay clear. Slip-resistant stone ties the pool surround to the dining terrace.',
+  [['garden-pool','Poolside'],['terrace','Dining'],['terrace-v3.svg','Layout']]],
+ ['lawn','The open lawn','Garden · Lane end',[46,78],[-106,750],
+  'Leave the garden between the pool and the hedge open for the dog and long afternoons outside. Keep planting at the edges and separate the lawn from the entrance drive.',
+  [['garden-pool','Across the pool'],['drive','Garden edge'],['drive-plan.svg','Plot plan']]],
+ ['office','The garden studio','Prefab · 8 × 5 m',[70,15],[360,155],
+  'Three 160 × 80 cm desks face a solid wall, each with a 27-inch Apple Studio Display. A separate WC and kitchenette share a plumbing wall. There’s room for coffee at the window without pulling up a desk chair.',
+  [['studio','Three desks'],['pavilion','Exterior'],['coffee','Kitchenette'],['wc','WC'],['studio-v2.svg','Floor plan'],['yard','Approach']]],
+ ['future','Room for a garage','Later phase · Grass for now',[36,14],[-106,136],
+  'Keep the grass to the left of the décor store clear. An 8 × 7 m garage could be tested here later, facing the loading court. The workshop already has its own home, so no new garage is needed for the tools.',
+  [['yard','Spare ground'],['drive-plan.svg','Dashed outline']]],
+ ['container','Cara’s décor store','20 ft · Dedicated storage',[53,15],[360,54],
+  'The whole container is for event décor. Keep plinths and bulky crates on the deeper left racks, with vases and candles opposite. Both doors open onto the loading court, with a removable ramp for a trolley.',
+  [['decor','Inside'],['yard','Loading doors'],['decor.svg','Shelf plan']]],
+ ['loading','The loading court','Proposed · 12.5 × 6 m',[40,22],[-106,227],
+  'A van can pull up on the left while the container doors open on the right. Keep the centre for manoeuvring and the studio entrance beyond the vehicle area. Use a firm, smooth trolley strip across the gravel.',
+  [['yard','Court'],['drive-plan.svg','Access plan'],['decor','Trolley ramp']]],
+ ['workshop','Matt’s workshop','Existing outbuilding · About 40 m²',[76,32],[360,321],
+  'The rear store becomes a dedicated workshop. Put daily tools above a 3.6 m bench, lock the rest in tall cabinets and roll the assembly island aside for bigger jobs. The window desk keeps electronics and the enclosed 3D printer away from the main bench.',
+  [['tools','Tool wall'],['workroom','Outside'],['toolroom.svg','Floor plan'],['drive-plan.svg','Garden path']]],
+ ['orchard','Orchard & beds','Far garden · Beyond the studio',[46,5],[-106,39],
+  'Keep the fruit trees together at the far end of the garden. Place the raised beds where the studio casts the least shade and leave a route for the wheelbarrow.',
+  [['garden','Planting idea'],['drive-plan.svg','Garden plan']]],
+ ['gate','The side gate','Second access · Unpaved today',[18,39],[-106,335],
+  'There is a gate here, but no driveway inside it today. The proposal adds a curved gravel approach for the tractor, a car or a delivery van. It could also serve as the everyday entrance, with a short walk from the court to the house.',
+  [['gate','Gate view'],['drive-plan.svg','New drive'],['no-drive.svg','No drive'],['yard','Destination']]],
+ ['entry','The main entrance','Lane side · Existing drive',[87,90],[360,813],
+  'Keep the original entrance off the lane for the house. The existing driveway runs along the pool side. Sending work vehicles through the second gate would keep deliveries away from guests and the braai.',
+  [['drive','Main drive'],['garden-pool','Pool side'],['gate','Second gate']]]
 ].map(([slug,title,tag,photo,plan,copy,views],i)=>({slug,title,tag,photo,plan,copy,views,number:String(i+1).padStart(2,'0')}));
-const shortNames = ['Main house','Braai terrace','Pool & deck','Lawn','Garden office','Workshop','Cara’s storage','Loading court','Rear store','Orchard & beds','Side gate','Main entrance'];
+const shortNames = ['Main house','Braai terrace','Pool garden','Open lawn','Garden studio','Future garage','Cara’s décor','Loading court','Matt’s workshop','Orchard & beds','Side gate','Main entrance'];
+const checks = [
+ 'Measure the existing walls, window positions and drains before widening the kitchen opening. Have the arch checked structurally.',
+ 'For the Carbone 2.0, keep at least 3 m from timber, foliage and other combustibles. Check local fire restrictions and avoid strong winds.',
+ 'Retain the pool WC and outdoor shower. Their exact positions still need recording, together with the existing drains and paving levels.',
+ 'Check the fences and make sure water drains away from the house.',
+ 'Confirm the prefab’s permitted use, access requirements, finished internal size, water supply and approved wastewater connection before ordering.',
+ 'Keep this footprint free of buried services until turning space, setbacks and permission have been checked.',
+ 'Measure the biggest cases and the door opening. Allow for insulation, ventilation, humidity control and secure locks.',
+ 'Check the turning path of the actual tractor or van. Confirm delivery vehicle size, ground bearing capacity and crane position separately.',
+ 'Check the roof, damp, clear height, electrical supply and extraction. Keep the outlet away from the studio and house.',
+ 'Check the winter sun and the irrigation supply.',
+ 'Check road access, gate width, sight lines, the ditch crossing and drainage. A gate alone does not establish vehicle access rights.',
+ 'Check the lane boundary and keep a pedestrian route clear beside parked cars.'
+];
 const notes = {
- 'office-plan.svg':'The plan assumes 5.70 × 3.70 m inside after lining and insulation. Ask the supplier to confirm the clear dimensions, entrance swing and 4.8 m desk run, plus external shading, cooling, power and wired data.',
- 'office':'Three 27-inch Studio Displays sit on a 4.8 m worktop facing a solid wall. Adjustable exterior slats and blinds help control reflections from the glazing behind the chairs.',
- 'house-plan.png':'A possible arrangement on an assumed 9.6 × 14.6 m grid. Retain four bedrooms, test an en suite beside the existing bathroom and connect the kitchen to the dining room. All openings and room sizes need measuring.',
- 'court-plan.png':'A 2.8 × 1 m table seats eight under retractable shade. Leave a clear route between the porch and pool. The poolside facilities and pathway are shown in assumed positions.',
- 'workshop-plan.svg':'Test two bays within an 8 × 7 m workshop. The sketch leaves a 2 m gap to the 20 ft container, with all doors opening towards the shared court. Confirm door swings, bench depth and access with the actual vehicles.',
- 'site.svg':'The side gate opens onto grass today. The proposed buildings and loading court stay visible for comparison. The existing main drive remains the paved approach to the house.',
- 'site-tractor.svg':'The dashed line tests a new 15 m gravel drive, 3.5 m wide, up to the shared court. Both the route and the 27 × 89 m plot outline are assumptions. Check the gate opening, ditch crossing, drainage, buried services and turning space on site.'
+ 'gate':'The second gate opens onto rough ground. Toggle the two aerial views to see what the proposed gravel drive would change.',
+ 'garden-pool':'The garden view shows the open grill area on the left, a shaded table on the right, and space in between to reach the pool.',
+ 'terrace':'The serving counter is for prep and drinks. Cook on the freestanding charcoal braai out on the open paving, away from the shade structure.',
+ 'yard':'The loading area ends at the green container. A separate path passes the timber studio and leads back to the workshop and house.',
+ 'decor':'A removable ramp bridges the raised threshold. Keep the centre aisle clear so a trolley can reach the back of the container.',
+ 'drive':'Keep a planted edge beside the house driveway and leave the middle of the lawn open.',
+ 'dining':'A round table keeps the corners of the room free. The wide arch frames the green tile and timber cabinetry from the sofa.',
+ 'oak':'An induction hob sits on the back wall, with a sink under the side window and an oak peninsula for prep. Drawers on the dining side hold the plates used on the terrace.',
+ 'porch':'A sofa and woven shades turn the glazed porch into a second sitting room. Leave the door to the terrace free for carrying food outside.',
+ 'suite':'Warm timber, deep olive and linen carry the living room palette into the main bedroom. The plan keeps the shared bathroom close by.',
+ 'guest':'The smaller rooms stay flexible. A compact bed, full-height storage and a reading light keep the floor clear.',
+ 'bath':'One family bathroom combines a walk-in shower, a wide vanity and concealed laundry. The green glazed tile repeats the kitchen finish.',
+ 'house-v2.svg':'An assumed 9.6 × 14.6 m footprint tests four bedrooms, a family bathroom with laundry, and a connected kitchen, dining space and lounge. The rear door leads towards the workshop.',
+ 'coals':'The reference is the freestanding Boretti Carbone 2.0. Raise or lower the charcoal rack to change the distance to the food and use the vents to adjust the heat. The illustration shows the type of grill.',
+ 'terrace-v3.svg':'On a proposed 16 × 8 m terrace, leave a 1.25 m path from the porch towards the pool. The dashed outline allows 3 m from the grill to combustible materials. Keep that area open to the sky.',
+ 'pavilion':'Timber screens shade the garden glazing. A separate path connects the studio to the house so nobody needs to walk through the loading area on the way to a desk.',
+ 'coffee':'A 2.1 m kitchenette fits an undercounter fridge, a small sink and a coffee station. The sink sits next to the WC wall to keep the water and waste runs short.',
+ 'wc':'The private WC has its own handbasin and an opaque sliding door facing the work area. Specify an extractor to the outside and a high privacy window.',
+ 'studio-v2.svg':'Allow 7.6 × 4.6 m inside after lining, a 4.8 m desk run, a 1.2 m clear aisle and a 2.1 m square WC. Provide external sun control, cooling, wired data and power at each desk.',
+ 'workroom':'Keep the existing outbuilding close to the house. Wide side doors open towards the path, while a window lights the smaller bench for precision work.',
+ 'toolroom.svg':'An assumed 8 × 5 m shell fits a 2 × 1 m rolling bench with about 1.2 m clear on the tool side. A separate desk by the window keeps the electronics together. Vehicle work would need a later garage.',
+ 'decor.svg':'A standard 20 ft box is about 6.06 × 2.44 m outside. With 2.35 m internal width, 60 cm and 40 cm racks leave a 1.35 m trolley aisle before lining. Secure breakables and keep heavy pieces low.',
+ 'drive-plan.svg':'The dashed route tests a 15 × 3.5 m gravel drive from the side gate to the court. The existing lane entrance stays in use for the house. The dashed rectangle beside the store is grass reserved for later.',
+ 'no-drive.svg':'The side gate opens onto unpaved ground today. The proposed office, container and court stay in this comparison so you can see exactly what the driveway would add.'
 };
 const mobile = matchMedia('(max-width:760px)');
-const mainViews = [['aerial.webp?v=2','Proposed drive'],['grass','No side drive'],['site-tractor.svg','Proposed access plan'],['site.svg','Plan without new drive']];
+const mainViews = [['master','Proposed drive'],['open','No side drive'],['drive-plan.svg','Proposed access plan'],['no-drive.svg','Plan without new drive']];
 const url = file => file.includes('.') ? file : file+'.webp';
-let current=10, slide=0, route=true, plan=false, pins=true, viewingMap=false, zoom=1, initial=true;
+let current=4, slide=0, route=true, plan=false, pins=true, viewingMap=false, zoom=1, initial=true;
 const viewer=$('viewer'),pan=$('pan'),large=$('large');
-const visibleViews = ()=>viewingMap ? mainViews : areas[current].views;
+const collections={
+ interiors:{
+  heading:'Inside the house & studio',
+  intro:'Oak and olive tile carry through from the main kitchen to the studio. The workshop and décor store each get a room of their own.',
+  items:[
+   ['lounge','Lounge to kitchen','house'],['dining','The dining arch','house'],['oak','Oak & olive kitchen','house'],
+   ['porch','The glazed porch','house'],['suite','Main bedroom','house'],['guest','Guest room','house'],
+   ['bath','Family bathroom','house'],['studio','Three workstations','office'],['coffee','The kitchenette','office'],
+   ['wc','Studio WC','office'],['tools','Tool wall & rolling bench','workshop'],['decor','Inside the 20 ft container','container']
+  ]
+ },
+ exteriors:{
+  heading:'From the pool to the studio',
+  intro:'Guests arrive by the pool. A second route brings deliveries straight to the décor store, leaving the terrace for long lunches.',
+  items:[
+   ['garden-pool','The house from the pool','pool'],['terrace','Dinner for eight','braai'],['coals','Adjustable charcoal braai','braai'],
+   ['pavilion','The garden studio','office'],['yard','Studio & loading court','loading'],['workroom','The converted outbuilding','workshop'],
+   ['drive','The lane entrance','entry'],['gate','Side gate onto grass','gate'],['garden','Kitchen garden','orchard'],
+   ['master','With the new drive','loading'],['open','Without the new drive','gate']
+  ]
+ },
+ plans:{
+  heading:'Plans & clearances',
+  intro:'Open a drawing and zoom in to check the layout. All dimensions are provisional. The site sketches isolate the effect of adding a second driveway.',
+  items:[
+   ['studio-v2.svg','Three desks, WC & kitchenette','office'],['toolroom.svg','The tool workshop','workshop'],['decor.svg','Trolley aisle & shelving','container'],
+   ['terrace-v3.svg','Charcoal & dining terrace','braai'],['house-v2.svg','Four-bedroom house','house'],
+   ['drive-plan.svg','With the new drive','loading'],['no-drive.svg','Without the new drive','gate']
+  ]
+ }
+};
+let mode='explore', galleryIndex=0;
+function switchMode(next){
+ mode=Object.hasOwn(collections,next)?next:'explore';
+ for(const key of ['explore',...Object.keys(collections)])onOff($('tab-'+key),mode===key);
+ const show=mode!=='explore';
+ $('tourLayout').hidden=show;$('gallery').hidden=!show;
+ if(!show){document.title=areas[current].title+' · Pago del Humo';return}
+ const list=collections[mode];
+ $('galleryTitle').textContent=list.heading;$('galleryIntro').textContent=list.intro;
+ $('galleryCount').textContent=list.items.length+' '+(mode==='plans'?'drawings':'renders')+'  /  '+mode;
+ document.title=list.heading+' · Pago del Humo';
+ $('galleryGrid').replaceChildren(...list.items.map(([file,label,slug],index)=>{
+   const card=document.createElement('article');
+   const btn=document.createElement('button'),img=document.createElement('img'),title=document.createElement('span');
+   const zone=areas.find(z=>z.slug===slug);
+   const more=document.createElement('a');
+   const j=zone.views.findIndex(v=>v[0]===file);
+   img.src=url(file);img.alt=label;img.loading=index<3?'eager':'lazy';img.decoding='async';
+   title.textContent=label;btn.append(img,title);btn.setAttribute('aria-label','Enlarge '+label.toLowerCase());
+   btn.onclick=()=>{galleryIndex=index;openViewer(false)};
+   more.textContent=zone.number+'  /  '+shortNames[areas.indexOf(zone)]+'  ↗';
+   more.href='#'+slug+(j>0?'~'+(j+1):'')+(file==='open'||file==='no-drive.svg'?'~grass':'');
+   card.className=file.includes('.svg')?'drawing':(file==='master'||file==='open'?'tall':'');
+   card.append(btn,more);return card;
+ }));
+}
+for(const key of ['explore',...Object.keys(collections)]){
+ $('tab-'+key).onclick=()=>{if(mode===key)return;switchMode(key);saveView();window.scrollTo(0,0)};
+}
+const visibleViews = ()=>mode!=='explore'?collections[mode].items:viewingMap ? mainViews : areas[current].views;
 function onOff(el,value){el.setAttribute('aria-pressed',String(value))}
 function saveView(){
- const hash=areas[current].slug+(slide?'~'+(slide+1):'')+(plan?'~plan':'')+(route?'':'~grass');
+ const hash=mode!=='explore'?mode:areas[current].slug+(slide?'~'+(slide+1):'')+(plan?'~plan':'')+(route?'':'~grass');
  try{history.replaceState(null,'','#'+hash)}catch{}
 }
 function scrollToPart(id){
@@ -80,7 +171,7 @@ function drawPlot(){
  $('canvas').classList.toggle('drawing',plan);
  onOff($('grass'),!route);onOff($('paved'),route);
  $('map').classList.toggle('diagram',plan);
- $('map').alt=plan?'Sketch of an elongated plot with the existing main entrance at the foot and side gate at left.':'Aerial concept of the garden and both gates, '+(route?'with a proposed drive to the workshop.':'with grass inside the side gate.');
+ $('map').alt=plan?'Sketch of an elongated plot with the existing main entrance at the foot and side gate at left.':'Aerial concept of the garden and both gates, '+(route?'with a proposed drive to the studio and décor store.':'with grass inside the side gate.');
  onOff($('aerial'),!plan);onOff($('plan'),plan);onOff($('markers'),pins);
  $('pins').hidden=!pins;
  $('mapHint').textContent=plan?(route?'Dashed line = proposed drive · Approximate layout':'Side gate opens onto grass · Approximate layout'):(pins?'Tap a number to explore · 2,400 m² concept':'Concept render · Plot shape and positions assumed');
@@ -99,8 +190,11 @@ function changeSlide(n){
  $('photoButton').classList.toggle('plan',file.includes('.'));
  $('photoButton').setAttribute('aria-label','Enlarge '+name.toLowerCase());
  $('counter').textContent=(slide+1)+' / '+count;
- $('description').textContent=notes[file]||zone.copy;
- if(current===10 && file.includes('.svg')){route=file==='site-tractor.svg';drawPlot()}
+ const primary=slide===0;
+ $('description').textContent=primary?zone.copy:notes[file]||zone.copy;
+ $('checkText').textContent=checks[current];
+ $('safety').hidden=zone.slug!=='braai';
+ if(current===10 && file.includes('.svg')){route=file==='drive-plan.svg';drawPlot()}
  [...$('views').children].forEach((el,i)=>onOff(el,i===slide));
  if(!initial)saveView();
 }
@@ -121,10 +215,19 @@ function select(i,n=0,scroll=false){
 }
 function restore(){
  const parts=location.hash.slice(1).split('~');
+ if(viewer.open)viewer.close();
+ if(parts[0]==='store')parts[0]='workshop';
+ const prevMode=mode;
+ if(Object.hasOwn(collections,parts[0])){
+  if(initial){drawPlot();select(4)}
+  switchMode(parts[0]);if(!initial)window.scrollTo(0,0);return;
+ }
+ switchMode('explore');
  const idx=areas.findIndex(s=>s.slug===parts[0]);
  plan=parts.includes('plan');route=!parts.includes('grass');drawPlot();
  const n=Number(parts[1]);
- select(idx===-1?10:idx,(idx>=0 && Number.isInteger(n) && n>0 && n<=areas[idx].views.length) ? n-1:0);
+ select(idx===-1?4:idx,(idx>=0 && Number.isInteger(n) && n>0 && n<=areas[idx].views.length) ? n-1:0);
+ if(prevMode!=='explore')window.scrollTo(0,0);
  if(idx!==-1 && mobile.matches && !plan)requestAnimationFrame(()=>$('selected').scrollIntoView({behavior:'instant'}));
 }
 window.addEventListener('hashchange',restore);
@@ -162,9 +265,9 @@ function fit(value=1){
  pan.scrollLeft=pan.scrollWidth*cx-w/2;pan.scrollTop=pan.scrollHeight*cy-h/2;
 }
 function showLarge(){
- const list=visibleViews(),i=viewingMap?((plan?2:0)+(route?0:1)):slide;
+ const list=visibleViews(),i=mode!=='explore'?galleryIndex:viewingMap?((plan?2:0)+(route?0:1)):slide;
  const [file,name]=list[i];
- $('viewTitle').textContent=viewingMap?'Pago del Humo':areas[current].title;
+ $('viewTitle').textContent=mode!=='explore'?areas.find(a=>a.slug===list[i][2]).title:viewingMap?'Pago del Humo':areas[current].title;
  $('caption').textContent=name+'  ·  '+(i+1)+' / '+list.length;
  large.alt=$('viewTitle').textContent+' · '+name;
  large.onload=()=>fit(1);
@@ -175,7 +278,8 @@ function openViewer(map){
  viewingMap=map;viewer.showModal();showLarge();
 }
 function step(n){
- if(viewingMap){const idx=((plan?2:0)+(route?0:1)+n+4)%4;plan=idx>=2;setRoute(idx%2===0)}else{changeSlide(slide+n)}
+ if(mode!=='explore'){const total=collections[mode].items.length;galleryIndex=(galleryIndex+n+total)%total}
+ else if(viewingMap){const idx=((plan?2:0)+(route?0:1)+n+4)%4;plan=idx>=2;setRoute(idx%2===0)}else{changeSlide(slide+n)}
  showLarge();
 }
 $('photoButton').onclick=()=>openViewer(false);

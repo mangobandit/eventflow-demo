@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="700" viewBox="0 0 1050 700" role="img" aria-labelledby="title description">
+ <title id="title">Cara’s 20 ft event décor store</title>
+ <desc id="description">Concept packing plan with a 5.90 by 2.35 metre clear interior before lining. Facing into the doors, deep racks on the left take textiles, boxes and plinths nearest the entrance. Shallower racks on the right take candles, vases and small crates. The centre aisle measures 1.35 metres.</desc>
+ <defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#243e34}
+    .heading{font-size:35px;font-weight:bold;letter-spacing:-.7px}
+    .small{font-size:15px;font-weight:bold;letter-spacing:1.75px}
+    .dim{font-size:21px;font-weight:bold;text-anchor:middle}
+    .caption{font-size:19px;font-weight:bold;text-anchor:middle}
+    .accent{fill:#b45332}
+    .rule{stroke:#708279;stroke-width:1.4;fill:none}
+    .guide{fill:none;stroke:#b45332;stroke-width:1.8;stroke-dasharray:6 5}
+  </style>
+  <pattern id="grid" width="62.5" height="62.5" x="111" y="210" patternUnits="userSpaceOnUse">
+   <path d="M62.5 0H0V62.5" fill="none" stroke="#deded0" stroke-width="1.25"/>
+  </pattern>
+  <pattern id="rib" width="12" height="9" patternUnits="userSpaceOnUse">
+    <path d="M6 0V9" stroke="#84968a" stroke-width="3"/>
+  </pattern>
+  <g id="candle" stroke="#99734b" stroke-width="1.6">
+   <circle r="15" fill="#faf2da"/>
+   <circle r="10.5" fill="#e1cf9f"/>
+   <circle r="8" fill="#faf2da" stroke="none"/>
+   <circle r="1.7" fill="#bc7149" stroke="none"/>
+  </g>
+  <g id="vase" stroke="#547162" stroke-width="1.6">
+   <circle r="19" fill="#a5bbab"/>
+   <circle r="12" fill="#dae3d8"/>
+   <circle r="8.5" fill="#809e90"/>
+   <path d="M-14 3Q-15-9 -4-14" stroke="#f8f5ec" stroke-width="2.3" fill="none"/>
+  </g>
+  <g id="small" stroke="#805938" stroke-width="1.4">
+   <rect width="47" height="37" rx="3" fill="#c68462"/>
+   <rect x="4" y="4" width="39" height="29" rx="2" fill="#e6af8b"/>
+   <path d="M10 6V31M37 6V31" stroke="#b57a59" stroke-width="2.2"/>
+   <rect x="16" y="13" width="15" height="11" rx="1" fill="#f3e7d0" stroke="#a56f48"/>
+  </g>
+  <g id="textiles" stroke="#826c4c" stroke-width="1.5">
+   <rect width="54" height="61" rx="5" fill="#ede3cc"/>
+   <rect x="5" y="4" width="44" height="53" rx="4" fill="#f9f0df"/>
+   <path d="M26 5V56M6 31H48" stroke="#be7a56" stroke-width="6"/>
+   <circle cx="26" cy="31" r="6" fill="#e9b38e"/>
+  </g>
+  <g id="case" stroke="#60735f" stroke-width="1.6">
+   <rect width="63" height="61" rx="4" fill="#93a288"/>
+   <rect x="5" y="5" width="53" height="51" rx="3" fill="#c2ceb9"/>
+   <rect x="21" y="23" width="21" height="15" rx="2" fill="#f8f5ec"/>
+   <path d="M25 29H38M25 33H32M0 10H6M57 10H63M0 51H6M57 51H63"/>
+  </g>
+  <g id="plinth" stroke="#a9724f" stroke-width="1.8">
+   <circle cy="2" r="30" fill="#af7f58" stroke="none"/>
+   <circle r="30" fill="#f9efdd"/>
+   <circle r="24" fill="#efe0c4" stroke="#dac49e"/>
+  </g>
+ </defs>
+ <rect width="1050" height="700" fill="#f8f5ec"/>
+ <text x="52" y="54" class="heading">Cara’s event décor store</text>
+ <text x="998" y="51" class="small accent" text-anchor="end">CONCEPT  /  20 FT CONTAINER</text>
+ <path d="M52 78H998" class="rule" opacity=".55"/>
+ <!-- Clear interior. All dimensions use 125 units per metre. -->
+ <path class="rule" d="M111 116H424M535 116H848.5M111 106V190M848.5 106V190M104 123l14-14M841.5 123l14-14M65 210V302M65 411V503.75M55 210H93M55 503.75H93M58 217l14-14M58 510.75l14-14"/>
+ <text x="479.75" y="123" class="dim">5.90 m</text>
+ <text transform="translate(65 356.875) rotate(-90)" y="7" class="dim">2.35 m</text>
+ <rect x="111" y="210" width="737.5" height="293.75" fill="#eeeee2"/>
+ <rect x="111" y="210" width="737.5" height="293.75" fill="url(#grid)"/>
+ <path d="M848.5 204H105V509.75H848.5" fill="none" stroke="#243e34" stroke-width="12"/>
+ <rect x="112" y="200" width="730" height="8" fill="url(#rib)"/>
+ <rect x="112" y="505.75" width="730" height="8" fill="url(#rib)"/>
+ <!-- Looking into the cargo doors, the shallower racks are on the right -->
+ <g fill="#e1c49f" stroke="#806544" stroke-width="1.8">
+  <rect x="121" y="211" width="696" height="48" rx="2"/>
+  <rect x="121" y="429.75" width="696" height="73" rx="2"/>
+  <path d="M317 211V259M578 211V259M317 429.75V502.75M540 429.75V502.75" stroke-width="3.5"/>
+ </g>
+ <use href="#candle" x="143" y="235"/><use href="#candle" x="181" y="235"/>
+ <use href="#candle" x="219" y="235"/><use href="#candle" x="257" y="235"/><use href="#candle" x="295" y="235"/>
+ <use href="#vase" x="340" y="235"/><use href="#vase" x="383" y="235"/>
+ <use href="#vase" x="426" y="235"/><use href="#vase" x="469" y="235"/>
+ <use href="#vase" x="512" y="235"/><use href="#vase" x="555" y="235"/>
+ <use href="#small" x="590" y="216.5"/><use href="#small" x="646" y="216.5"/>
+ <use href="#small" x="702" y="216.5"/><use href="#small" x="758" y="216.5"/>
+ <use href="#textiles" x="130" y="435.75"/><use href="#textiles" x="192" y="435.75"/><use href="#textiles" x="254" y="435.75"/>
+ <use href="#case" x="327" y="435.75"/><use href="#case" x="397" y="435.75"/><use href="#case" x="467" y="435.75"/>
+ <use href="#plinth" x="578" y="465.5"/><use href="#plinth" x="645" y="465.5"/>
+ <use href="#plinth" x="712" y="465.5"/><use href="#plinth" x="779" y="465.5"/>
+ <g class="caption">
+  <text x="219" y="177">Candles</text>
+  <text x="447.5" y="177">Vases</text>
+  <text x="697.5" y="177">Small crates</text>
+  <text x="219" y="553">Table linen</text>
+  <text x="428.5" y="553">Décor boxes</text>
+  <text x="678.5" y="553">Bulky plinths</text>
+ </g>
+ <path class="rule" d="M219 184V198M447.5 184V198M697.5 184V198M219 515.75V531M428.5 515.75V531M678.5 515.75V531"/>
+ <path d="M470 265V319M464 272L470 265 476 272M470 370V423.75M464 416.75L470 423.75 476 416.75" class="rule"/>
+ <text x="470" y="352" class="dim">1.35 m clear aisle</text>
+ <path d="M822 344H645M654 335L645 344 654 353" stroke="#b45332" stroke-width="3" fill="none"/>
+ <path d="M293 344H160M169 335L160 344 169 353" stroke="#b45332" stroke-width="3" fill="none" opacity=".55"/>
+ <!-- Both doors drawn at 90 degrees to the short end -->
+ <path d="M848.5 356.875A146.875 146.875 0 0 0 995.375 210M848.5 356.875A146.875 146.875 0 0 1 995.375 503.75" class="guide"/>
+ <path d="M848.5 210H995.375M848.5 503.75H995.375" fill="none" stroke="#b45332" stroke-width="6"/>
+ <path d="M859 217H984M859 496.75H984" fill="none" stroke="#b45332" stroke-width="1.5"/>
+ <circle cx="848.5" cy="210" r="5" fill="#243e34"/><circle cx="848.5" cy="503.75" r="5" fill="#243e34"/>
+ <text x="967" y="351" class="small accent" text-anchor="middle">DOUBLE</text>
+ <text x="967" y="372" class="small accent" text-anchor="middle">DOORS</text>
+ <rect x="52" y="588" width="946" height="89" rx="5" fill="#ebe0ce"/>
+ <text x="79" y="626" class="small accent">FACING IN</text>
+ <text x="79" y="652" style="font-size:18px;font-weight:bold">From the doors</text>
+ <path d="M256 605V660M623 605V660" fill="none" stroke="#c5b49b" stroke-width="1.5"/>
+ <text x="281" y="627" class="small">RACK DEPTHS</text>
+ <text x="281" y="653" style="font-size:20px;font-weight:bold">60 cm left  ·  40 cm right</text>
+ <text x="648" y="627" class="small">ASSUMED INTERIOR</text>
+ <text x="648" y="653" style="font-size:19px;font-weight:bold">Before any lining is added</text>
+</svg>

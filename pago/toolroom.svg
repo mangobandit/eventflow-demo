@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="700" viewBox="0 0 1050 700" role="img" aria-labelledby="title description">
+ <title id="title">Tool room in the existing store</title>
+ <desc id="description">Proposed fit-out assuming an eight by five metre exterior. The back wall has locking cabinets, a 3.6 metre timber bench with a steel pegboard and drawers. A mobile island faces it, with a separate desk for precision work and 3D printing by the front window, two bikes along the left wall and access from the right.</desc>
+ <defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#243e34}
+    .heading{font-size:35px;font-weight:bold;letter-spacing:-.7px}
+    .small{font-size:15px;font-weight:bold;letter-spacing:1.75px}
+    .dim{font-size:21px;font-weight:bold;text-anchor:middle}
+    .caption{font-size:19px;font-weight:bold;text-anchor:middle}
+    .accent{fill:#b45332}
+    .rule{stroke:#708279;stroke-width:1.4;fill:none}
+    .outline{stroke:#243e34;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .guide{fill:none;stroke:#b45332;stroke-width:1.8;stroke-dasharray:6 5}
+  </style>
+  <pattern id="grid" width="96" height="96" x="132" y="146" patternUnits="userSpaceOnUse">
+   <path d="M96 0H0V96" fill="none" stroke="#deded0" stroke-width="1.5"/>
+  </pattern>
+  <pattern id="perforations" width="8" height="6" patternUnits="userSpaceOnUse">
+   <rect width="8" height="6" fill="#65796d"/>
+   <circle cx="2" cy="3" r="1.5" fill="#e1e4d7"/>
+  </pattern>
+  <g id="cabinet" stroke="#344a3f" stroke-linejoin="round" stroke-width="1.8">
+   <rect width="78.5" height="58" rx="2" fill="#829688"/>
+   <path d="M2 50H76.5M39 50V57" fill="none"/>
+   <path d="M24 54H32M46 54H54" stroke="#e5e8d9" stroke-width="2.2"/>
+   <path d="M32 22V18A7 7 0 0 1 46 18V22" stroke-width="2.8" fill="none"/>
+   <rect x="28" y="22" width="22" height="17" rx="3" fill="#f3e8d3"/>
+   <path d="M39 28V34" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <g id="bike" class="outline">
+   <path d="M0 3V59M0 118V169" stroke-width="6" fill="none"/>
+   <path d="M-5 30L-4 60 0 100 -5 144M5 30L4 60 0 100 5 144" fill="none" stroke-width="2"/>
+   <path d="M0 41V108" stroke-width="6" stroke="#b65c39"/>
+   <path d="M-26 51L-10 45H10L26 51M0 44V58" stroke-width="4" fill="none"/>
+   <path d="M-26 51L-18 48M18 48L26 51" stroke-width="6" fill="none"/>
+   <path d="M-14 80H-8V89H8V98H14" stroke-width="2.4" fill="none"/>
+   <path d="M-16 80H-12M12 98H16" stroke-width="5"/>
+   <path d="M-3 94Q0 90 3 94L8 114Q0 120 -8 114Z" fill="#596b59"/>
+  </g>
+  <g id="measure">
+   <path d="M0 0V30M-5 6L0 0 5 6" fill="none" stroke="#708279" stroke-width="1.6"/>
+  </g>
+ </defs>
+ <rect width="1050" height="700" fill="#f8f5ec"/>
+ <text x="52" y="54" class="heading">Tool room in the existing store</text>
+ <text x="998" y="51" class="small accent" text-anchor="end">CONCEPT  /  ASSUMED EXTERIOR</text>
+ <path d="M52 78H998" class="rule" opacity=".55"/>
+ <!-- Exterior dimensions. The plan uses 96 units per metre. -->
+ <path class="rule" d="M132 116H473M559 116H900M132 106V137M900 106V137M125 123l14-14M893 123l14-14M86 146V329M86 443V626M76 146H122M76 626H122M79 153l14-14M79 633l14-14"/>
+ <text x="516" y="123" class="dim">8 m</text>
+ <text transform="translate(86 386) rotate(-90)" y="7" class="dim">5 m</text>
+ <rect x="132" y="146" width="768" height="480" fill="#eeeee2"/>
+ <rect x="132" y="146" width="768" height="480" fill="url(#grid)"/>
+ <path d="M280 618H140V154H892V478M892 574V618H440" stroke="#243e34" stroke-width="16" fill="none"/>
+ <!-- Fixed back bench and storage -->
+ <use href="#cabinet" x="150" y="164"/><use href="#cabinet" x="231" y="164"/>
+ <g transform="translate(660 164) scale(.922 1)"><use href="#cabinet"/><use href="#cabinet" x="81"/><use href="#cabinet" x="162"/></g>
+ <g stroke="#776348" stroke-width="1.7" fill="#d9b891">
+  <rect x="312" y="164" width="345.6" height="72" rx="2"/>
+  <rect x="312" y="164" width="345.6" height="12" fill="url(#perforations)" stroke="#344a3f"/>
+  <path d="M312 224H657.6V236H312Z" fill="#bb7656"/>
+  <path d="M381.12 224V236M450.24 224V236M519.36 224V236M588.48 224V236"/>
+  <path d="M334 230H359M403 230H428M472 230H497M541 230H566M610 230H635" stroke="#f6e8cd" stroke-width="2.5"/>
+ </g>
+ <text x="484.8" y="196" class="dim">3.6 m timber bench</text>
+ <text x="484.8" y="216" class="caption" style="font-size:17px">Steel pegboard &amp; drawers</text>
+ <text x="230" y="252" class="caption">Tool lockers</text>
+ <text x="769" y="252" class="caption">Tool lockers</text>
+ <!-- Bicycle rail -->
+ <rect x="155" y="278" width="128" height="183" rx="6" fill="#e2e5d7" stroke="#9eae9d" stroke-width="1.5"/>
+ <use href="#bike" x="187" y="284"/><use href="#bike" transform="translate(251 456) rotate(180)"/>
+ <text x="219" y="486" class="caption">Bikes</text>
+ <!-- Locking castors, hardwood island -->
+ <g transform="translate(420 350)">
+  <rect x="3" y="5" width="192" height="96" rx="5" fill="#243e34" opacity=".13"/>
+  <rect x="0" y="0" width="192" height="96" rx="4" stroke="#776348" stroke-width="2" fill="#d9b891"/>
+  <rect x="7" y="7" width="178" height="82" rx="2" stroke="#f3dfc5" stroke-width="2" fill="none"/>
+  <g fill="#4a6054"><circle cx="12" cy="12" r="4"/><circle cx="180" cy="12" r="4"/><circle cx="12" cy="84" r="4"/><circle cx="180" cy="84" r="4"/></g>
+  <text x="96" y="43" class="dim">Mobile island</text>
+  <text x="96" y="69" class="caption">2 × 1 m</text>
+ </g>
+ <!-- Working gaps -->
+ <path class="rule" d="M516 241V271M516 315V345M511 340L516 345 521 340M511 247L516 241 521 247"/>
+ <text x="516" y="300" class="caption">1.19 m</text>
+ <use href="#measure" x="570" y="451"/><use href="#measure" transform="translate(570 605) rotate(180)"/>
+ <path d="M570 481V506M570 548V575" class="rule"/>
+ <text x="570" y="534" class="caption">1.71 m</text>
+ <!-- Window, chair and clean desk -->
+ <path d="M280 612H440V624H280V612Z" stroke="#426960" stroke-width="2" fill="#d4e5e0"/>
+ <path d="M280 618H440M360 611V625" stroke="#426960" stroke-width="2"/>
+ <rect x="310" y="490" width="52" height="51" rx="13" fill="#9ea994" stroke="#395548" stroke-width="2"/>
+ <rect x="311" y="487" width="50" height="11" rx="5" fill="#687f70" stroke="#395548" stroke-width="2"/>
+ <rect x="244.8" y="538" width="230.4" height="71" rx="2" fill="#e2c6a5" stroke="#776348" stroke-width="1.8"/>
+ <g class="outline">
+  <rect x="256" y="550" width="38" height="44" rx="3" fill="#b9c9b2"/>
+  <path d="M265 553V591M275 553V591M285 553V591M259 561H291M259 572H291M259 583H291" stroke="#7d9581" stroke-width="1"/>
+  <rect x="325" y="574" width="27" height="24" rx="3" fill="#b0bdb4"/>
+  <rect x="304" y="587" width="70" height="6" rx="2" fill="#526b60"/>
+  <rect x="313" y="551" width="51" height="16" rx="2" fill="#eeeae0"/>
+  <rect x="371" y="550" width="9" height="15" rx="4" fill="#eeeae0"/>
+  <rect x="406" y="547" width="56" height="54" rx="3" fill="#526b60"/>
+  <rect x="411" y="552" width="46" height="41" rx="3" fill="#a3b8ad"/>
+  <path d="M414 566H454M427 557V588" stroke-width="3"/>
+  <rect x="420" y="559" width="14" height="14" rx="2" fill="#c57851"/>
+  <path d="M436 597H454" stroke="#f5e5ce"/>
+ </g>
+ <text x="360" y="664" class="dim">Precision &amp; 3D printing</text>
+ <text x="744" y="664" class="small">FRONT</text>
+ <!-- Side opening, shown with a proposed outward swing -->
+ <rect x="900" y="478" width="96" height="96" rx="3" fill="#ebe0ce"/>
+ <path d="M900 478A96 96 0 0 1 996 574" class="guide"/>
+ <path d="M900 574H996" stroke="#b45332" stroke-width="6"/>
+ <circle cx="900" cy="574" r="5" fill="#243e34"/>
+ <path d="M930 526H806M815 517L806 526 815 535" stroke="#b45332" stroke-width="3" fill="none"/>
+ <text x="731" y="533" class="caption accent">Side entry</text>
+</svg>

@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="700" viewBox="0 0 1050 700" role="img" aria-labelledby="title description">
+ <title id="title">Braai terrace between the porch and pool</title>
+ <desc id="description">Concept assuming a 16 by 8 metre stone terrace. A single freestanding 114 by 67 centimetre charcoal cart is on uncovered paving, its centre 3.9 metres from the left and 4 metres from the porch. The dashed line is a 3 metre offset from all four cart edges and corners. A separate path connects the porch and pool. Eight seats fit beneath a timber pergola on the right, with a low serving counter, sink and drinks fridge beyond. Verify all clearances on site and check local seasonal fire restrictions before use.</desc>
+ <defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#243e34}
+    .heading{font-size:35px;font-weight:bold;letter-spacing:-.7px}
+    .small{font-size:15px;font-weight:bold;letter-spacing:1.75px}
+    .dim{font-size:21px;font-weight:bold;text-anchor:middle}
+    .caption{font-size:19px;font-weight:bold;text-anchor:middle}
+    .accent{fill:#a44828}
+    .rule{stroke:#708279;stroke-width:1.4;fill:none}
+    .timber{fill:#ba885e;stroke:#805938;stroke-width:1.6;stroke-linejoin:round}
+  </style>
+  <pattern id="stone" width="110" height="55" x="102" y="144" patternUnits="userSpaceOnUse">
+   <rect width="110" height="55" fill="#eee7d9"/>
+   <path d="M0 0H55V27.5H0Z" fill="#ece3d4"/>
+   <path d="M27.5 27.5H82.5V55H27.5Z" fill="#f3ecdf"/>
+   <path d="M0 .6H110M0 27.5H110M.6 0V27.5M55 0V27.5M27.5 27.5V55M82.5 27.5V55" fill="none" stroke="#ded6c9" stroke-width="1"/>
+  </pattern>
+  <pattern id="slats" width="16" height="22" patternUnits="userSpaceOnUse">
+   <path d="M0 5H16" fill="none" stroke="#946c43" stroke-width="5"/>
+  </pattern>
+  <pattern id="water" width="62" height="18" patternUnits="userSpaceOnUse">
+   <path d="M0 9Q14 2 31 9T62 9" fill="none" stroke="#e8f4ec" stroke-width="2.2"/>
+  </pattern>
+  <g id="chair">
+   <rect x="-14" y="-13" width="28" height="26" rx="6" fill="#788c79" stroke="#334c3d" stroke-width="1.7"/>
+   <rect x="-11" y="-10" width="21" height="20" rx="5" fill="#a5b39a"/>
+   <path d="M-11-12Q-19 0 -11 12" stroke="#334c3d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <g id="plate">
+   <circle r="8.6" fill="#fffbed" stroke="#927252" stroke-width="1.1"/>
+   <circle r="5.6" fill="#f6ecda" stroke="#c3a585" stroke-width="1"/>
+   <path d="M-5-11H6M-5 11H6" stroke="#636e5d" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <g id="plant">
+   <circle r="19" fill="#be7853" stroke="#81492f" stroke-width="1.6"/>
+   <circle r="15.5" fill="#766048" stroke="#e4ab87" stroke-width="1.2"/>
+   <path d="M0 0Q-28-4-18-20Q0-17 0 0M0 0Q-8-26 13-27Q20-13 0 0M0 0Q22-17 25-2Q20 9 0 0M0 0Q17 8 10 24Q-7 21 0 0M0 0Q-8 26-23 13Q-19-2 0 0" fill="#668161" stroke="#48634f" stroke-width="1.1"/>
+   <path d="M0 0Q-16-9-5-16Q7-10 0 0M0 0Q15-9 13 3Q7 11 0 0M0 0Q-1 18-12 8Q-12 0 0 0" fill="#a2af80"/>
+  </g>
+ </defs>
+ <rect width="1050" height="700" fill="#f8f5ec"/>
+ <text x="52" y="54" class="heading">The braai terrace</text>
+ <text x="998" y="51" class="small accent" text-anchor="end">CONCEPT  /  16 × 8 m STONE TERRACE</text>
+ <path d="M52 78H998" class="rule" opacity=".55"/>
+ <!-- 55 units per metre. The top and bottom of the paving meet the porch and pool edges. -->
+ <rect x="102" y="96" width="880" height="48" rx="3" fill="#d9cbb6"/>
+ <path d="M102 97H982M102 144H982" fill="none" stroke="#8f8168" stroke-width="2"/>
+ <g fill="#4a6154">
+  <rect x="103" y="128" width="16" height="16"/><rect x="341" y="128" width="16" height="16"/>
+  <rect x="727" y="128" width="16" height="16"/><rect x="965" y="128" width="16" height="16"/>
+ </g>
+ <text x="542" y="126" text-anchor="middle" class="small">HOUSE PORCH</text>
+ <rect x="102" y="144" width="880" height="440" fill="url(#stone)" stroke="#b1aa96" stroke-width="1.5"/>
+ <path class="rule" d="M65 144V329M65 399V584M55 144H92M55 584H92M58 151l14-14M58 591l14-14"/>
+ <text transform="translate(65 364) rotate(-90)" y="7" class="dim">8 m</text>
+ <rect x="102" y="584" width="880" height="43" fill="#d7ddc9"/>
+ <path d="M223 627V584H861V627" fill="#a6cfc9" stroke="#4e8178" stroke-width="2.2"/>
+ <rect x="224" y="586" width="636" height="41" fill="url(#water)" opacity=".55"/>
+ <text x="542" y="613" class="small" text-anchor="middle">POOL</text>
+ <!-- Clearance envelope is the offset of the entire cart rectangle by 165 units. -->
+ <rect x="120.15" y="180.575" width="392.7" height="366.85" rx="165" fill="#f8eadd" fill-opacity=".72" stroke="#b45332" stroke-width="2.6" stroke-dasharray="9 6"/>
+ <text x="316.5" y="232" class="small accent" text-anchor="middle">OPEN SKY</text>
+ <text x="316.5" y="277" class="dim">Adjustable charcoal braai</text>
+ <text x="316.5" y="305" class="caption">114 × 67 cm cart</text>
+ <!-- The one freestanding charcoal grill, drawn to its full stated footprint. -->
+ <g transform="translate(285.15 345.575)">
+   <rect x="0" y="2" width="62.7" height="31.5" rx="2.5" fill="#42544c"/>
+   <rect x="9.35" width="44" height="36.85" rx="5" fill="#253730"/>
+   <rect x="12.35" y="3" width="38" height="27" rx="3" fill="#0f211c"/>
+   <path d="M15 12L19 9 26 18 32 11 39 21 47 15M19 24L24 22 28 24 33 16 42 13" fill="none" stroke="#ca6640" stroke-width="3"/>
+   <path d="M16 5V28M21 5V28M26 5V28M31 5V28M36 5V28M41 5V28M46 5V28" stroke="#9eaaa2" stroke-width="1.4"/>
+   <path d="M20 33H43M3 7H7M3 12H7M3 17H7M3 22H7M3 27H7M56 7H60M56 12H60M56 17H60M56 22H60M56 27H60" stroke="#e2decf" stroke-width="1.5"/>
+ </g>
+ <path d="M120.15 364H172M233 364H285.15M128 358L120.15 364 128 370M277 358L285.15 364 277 370" fill="none" stroke="#b45332" stroke-width="2"/>
+ <text x="202.65" y="371" class="dim accent">3 m</text>
+ <text x="316.5" y="431" class="dim accent">Keep at least 3 m clear</text>
+ <text x="316.5" y="461" class="caption">of plants, timber and other</text>
+ <text x="316.5" y="486" class="caption">flammable materials</text>
+ <!-- A 1.25 m through-route between the grill's clearance zone and dining area. -->
+ <rect x="521.375" y="144" width="68.75" height="440" fill="#d6e0d1" opacity=".7"/>
+ <path d="M555.75 176V288M555.75 440V551M548 541L555.75 551 563.5 541" fill="none" stroke="#587265" stroke-width="2.6"/>
+ <text transform="translate(555.75 364) rotate(-90)" y="7" class="caption">1.25 m path</text>
+ <!-- A 4.30 × 5.00 m timber pergola. Outer edges are at 9.0 and 13.3 metres. -->
+ <text x="715.25" y="199" class="dim">Timber pergola</text>
+ <rect x="597" y="226.5" width="236.5" height="275" fill="#ebdcc3"/>
+ <rect x="597" y="226.5" width="236.5" height="275" fill="url(#slats)" opacity=".21"/>
+ <rect x="600" y="229.5" width="230.5" height="269" fill="none" stroke="#a5774c" stroke-width="6"/>
+ <rect x="598" y="227.5" width="12" height="12" class="timber"/>
+ <rect x="820.5" y="227.5" width="12" height="12" class="timber"/>
+ <rect x="598" y="488.5" width="12" height="12" class="timber"/>
+ <rect x="820.5" y="488.5" width="12" height="12" class="timber"/>
+ <!-- Chairs at the two ends and three along each long edge -->
+ <g transform="translate(715.25 364)">
+  <use href="#chair" x="-54" y="-48"/><use href="#chair" x="-54"/><use href="#chair" x="-54" y="48"/>
+  <use href="#chair" transform="translate(54 -48) rotate(180)"/><use href="#chair" transform="translate(54 0) rotate(180)"/><use href="#chair" transform="translate(54 48) rotate(180)"/>
+  <use href="#chair" transform="translate(0 -101) rotate(90)"/><use href="#chair" transform="translate(0 101) rotate(-90)"/>
+  <rect x="-34" y="-81" width="74" height="168" rx="8" fill="#735437" opacity=".16"/>
+  <rect x="-37" y="-84" width="74" height="168" rx="6" fill="#d2a471" stroke="#805938" stroke-width="2.2"/>
+  <path d="M-19-84V84M0-84V84M19-84V84" stroke="#b47e50" stroke-width="1.3"/>
+  <use href="#plate" x="-23" y="-48"/><use href="#plate" x="-23"/><use href="#plate" x="-23" y="48"/>
+  <use href="#plate" x="23" y="-48"/><use href="#plate" x="23"/><use href="#plate" x="23" y="48"/>
+  <use href="#plate" transform="translate(0 -70) rotate(90)"/><use href="#plate" transform="translate(0 70) rotate(90)"/>
+  <use href="#plant" transform="scale(.44)"/>
+  <circle cy="-23" r="5" fill="#fff7dc" stroke="#916947"/><circle cy="23" r="5" fill="#fff7dc" stroke="#916947"/>
+ </g>
+ <text x="715.25" y="539" class="dim">Dining for eight</text>
+ <!-- Separate serving counter. No cooking equipment. -->
+ <text x="915" y="195" class="caption">Serving</text>
+ <text x="915" y="218" class="caption">counter</text>
+ <g transform="translate(927 364)">
+  <rect x="-21" y="-120" width="42" height="240" rx="3" fill="#f7eedc" stroke="#82765f" stroke-width="2"/>
+  <rect x="-15" y="-106" width="26" height="34" rx="4" fill="#a2b9b3" stroke="#4b625c" stroke-width="1.8"/>
+  <circle cx="-5" cy="-89" r="3" fill="#4b625c"/>
+  <path d="M16-89H4" stroke="#425e56" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M-14-62H13M-14-57H13M-14-52H13M-14-47H13" stroke="#b0ad98" stroke-width="1.8"/>
+  <rect x="-12" y="0" width="24" height="37" rx="3" fill="#d7ae7e" stroke="#a07047" stroke-width="1.5"/>
+  <circle cy="10" r="6" fill="#f8ead5" stroke="#97805d"/><circle cy="26" r="6" fill="#f8ead5" stroke="#97805d"/>
+  <rect x="-17" y="68" width="34" height="44" rx="3" fill="#aabdb2" stroke="#485e55" stroke-dasharray="4 2" stroke-width="1.7"/>
+  <path d="M-21 68V112" stroke="#334f46" stroke-width="4"/>
+  <path d="M-25 73V87" stroke="#334f46" stroke-width="3"/>
+  <path d="M-4 77V104M4 77V104M-12 84L12 98M12 84L-12 98" fill="none" stroke="#e7f1e7" stroke-width="2"/>
+ </g>
+ <text x="871" y="281" class="caption">Sink</text>
+ <text x="916" y="523" class="caption">Drinks</text>
+ <text x="916" y="547" class="caption">fridge below</text>
+ <path d="M927 485V502" class="rule"/>
+ <text x="525" y="670" class="caption">Check clearances on site and local seasonal fire restrictions before lighting.</text>
+</svg>
