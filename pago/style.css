@@ -117,3 +117,12 @@ body:has(dialog[open]){overflow:hidden}
  #bar{padding:6px 10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.routes{display:flex;align-items:center;font-size:13px;font-weight:600;gap:6px;margin:0 0 11px}
+.routes span{margin-right:auto;white-space:nowrap;color:var(--sub)}
+.routes button{border:1px solid #c9cabc;padding:7px 12px;border-radius:20px;line-height:1.35}
+.routes button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.canvas.drawing .marker span{width:26px;height:26px;font-size:12px;box-shadow:none;border:1px solid var(--ink)}
+.canvas.drawing .marker[aria-pressed=true] span{border-color:var(--accent)}
+@media(min-width:761px){.plot{width:min(100%,max(393px,calc((100svh - 224px) * .6666667)))}}
+@media(max-width:760px){.routes{max-width:410px;margin:0 auto 10px}.canvas{width:min(100%,max(275px,41.5svh))}}
+@media(max-width:420px){.routes{font-size:12px}.routes button{padding:9px 10px}.canvas.drawing .marker span{width:22px;height:22px;font-size:11px}}
