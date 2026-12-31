@@ -7,12 +7,12 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
 <title>Pago del Humo · Home & garden studio</title>
-<meta name="description" content="Explore the house, braai terrace and garden studio through interior and exterior renders, a two-gate site plan and seven drawings.">
+<meta name="description" content="Explore the house, braai terrace and garden studio through interior and exterior renders, a two-gate site plan and eight drawings.">
 <link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="master.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23243e34'/%3E%3Cpath d='M6 22V12L16 5L26 12V24H6Z' fill='none' stroke='%23f8f6ef' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=3">
-<script defer src="guide.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script defer src="guide.js?v=4"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -26,6 +26,7 @@
 <div class="brand">M <span>×</span> C</div>
 <h1>Pago del Humo</h1>
 <p class="caps intro">Home &amp; studio &nbsp; / &nbsp; 2,400 m²</p>
+<a class="out ideal" target="_blank" rel="noopener noreferrer" href="https://www.idealista.com/pro/buganvillainmobiliariachiclana/inmueble/111321265/" aria-label="View listing on Idealista">Idealista ↗</a>
 <button class="copy" id="share" type="button" aria-label="Copy a link to this view"><svg><use href="#copy"/></svg><span>Copy link</span></button>
 </div>
 <nav class="frame tabs" aria-label="Explore the project">
@@ -33,19 +34,21 @@
 <button id="tab-interiors" aria-pressed="false">Interiors</button>
 <button id="tab-exteriors" aria-pressed="false">Exteriors</button>
 <button id="tab-plans" aria-pressed="false">Plans</button>
+<button id="tab-visit" aria-pressed="false">Visit<span> checklist</span></button>
 </nav></header>
 <main class="frame" id="tourLayout">
 <section class="plot" id="plot" aria-label="Explore the plot">
  <div class="toolbar">
  <div class="toggle" role="group" aria-label="Choose a view">
- <button id="aerial" aria-pressed="true">Aerial</button><button id="plan" aria-pressed="false">Site plan</button>
+ <button id="aerial" aria-pressed="true">Aerial</button><button id="existing" aria-pressed="false">Today</button><button id="plan" aria-pressed="false">Site plan</button>
  </div>
  <button class="pinSwitch" id="markers" aria-pressed="true" aria-label="Show numbered pins"><svg><use href="#pin"/></svg>Pins</button>
  <button class="expand" id="mapFull" aria-label="Expand plot"><svg><use href="#fullscreen"/></svg></button>
  </div>
- <div class="routes" role="group" aria-label="Compare side gate access">
+ <div class="routes" id="routes" role="group" aria-label="Compare side gate access">
  <span>Side gate</span><button id="grass" aria-pressed="false">No drive</button><button id="paved" aria-pressed="true">Proposed drive</button>
  </div>
+ <p id="todayInfo" hidden>Existing buildings · Unpaved side entrance</p>
  <div class="canvas" id="canvas">
  <img id="map" src="master.webp" alt="Concept aerial of the whole garden. Two gates serve separate parts of the garden." width="1024" height="1536" fetchpriority="high">
  <div id="pins"></div>
@@ -56,11 +59,13 @@
  <div class="line"><p class="caps" id="eyebrow"></p><button id="backMap"><svg><use href="#arrow"/></svg> Plot</button></div>
  <h2 tabindex="-1" id="title"></h2>
  <div class="slide">
-  <button id="photoButton" aria-label="View larger image"><img src="studio.webp" width="1536" height="1024" id="photo" alt="Three desks in the garden office"><span class="maximise"><svg><use href="#fullscreen"/></svg></span></button>
+  <button id="photoButton" aria-label="View larger image"><img src="living.webp" width="1536" height="1024" id="photo" alt="The twin arches and fireplace in the main living area"><span class="maximise"><svg><use href="#fullscreen"/></svg></span></button>
   <div class="slideNav"><button id="prev" aria-label="Previous image"><svg class="left"><use href="#arrow"/></svg></button><span id="counter"></span><button id="next" aria-label="Next image"><svg><use href="#arrow"/></svg></button></div>
  </div>
+ <div id="phase" role="group" aria-label="Choose a design" hidden><button id="retained">Keep both arches</button><button id="remodel">Wider opening</button><button id="layout">Floor plan</button></div>
  <div id="views" aria-label="Select an image" role="group"></div>
  <p id="description" aria-live="polite"></p>
+ <p id="cross"><a href="https://www.idealista.com/pro/buganvillainmobiliariachiclana/inmueble/111321265/" target="_blank" rel="noopener noreferrer">Compare on Idealista ↗</a> <span id="whatToFind"></span></p>
  <aside id="check"><span class="caps">Check on site</span><p id="checkText"></p><a id="safety" href="https://support.boretti.com/hc/en-gb/articles/45507144496145-CARBONE-2-0-Safety-guidelines" target="_blank" rel="noopener noreferrer" hidden>Boretti safety guide ↗</a></aside>
  <div class="indexline"><h3 class="caps">All twelve spaces</h3><span>Choose an area</span></div>
  <nav id="index" aria-label="Spaces"></nav>
@@ -74,15 +79,72 @@
  </div>
  <div id="galleryGrid"></div>
 </main>
+<main id="visit" class="frame" hidden>
+ <div class="visitIntro">
+ <div>
+ <p class="caps kicker">Viewing guide &nbsp; / &nbsp; CAM4884</p>
+ <h2>Could we move straight in?</h2>
+ <p class="lead">Start with the house as it stands. Keep the two kitchen arches and the working bathroom, set up desks indoors and leave the garden buildings for a second phase.</p>
+ <div class="adlinks"><a class="out" target="_blank" rel="noopener noreferrer" href="https://www.idealista.com/pro/buganvillainmobiliariachiclana/inmueble/111321265/">Idealista · BuganVilla ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.idealista.com/inmueble/105078189/">Campomar advert ↗</a></div>
+ </div>
+ <div class="sourcecard">
+ <p class="caps">What the agent describes</p>
+ <dl>
+ <div><dt>Plot</dt><dd>2,400 m²</dd></div>
+ <div><dt>Built / usable</dt><dd>175 / 136 m²</dd></div>
+ <div><dt>Bedrooms</dt><dd>Four</dd></div>
+ <div><dt>Bathroom</dt><dd>One inside</dd></div>
+ <div><dt>Poolside</dt><dd>WC &amp; shower</dd></div>
+ <div><dt>Water</dt><dd>Well</dd></div>
+ </dl>
+ <p>The advert groups both WCs under “2 baños”. Check the indoor bathroom and pool facilities separately. The advert lists no heating system.</p>
+ <a href="https://buganvillainmobiliaria.com/inmuebles-en-chiclana/amplio-chalet-en-pago-del-humo-28917823/" target="_blank" rel="noopener noreferrer">Agency details and photos ↗</a>
+ </div>
+ </div>
+ <div class="decisions">
+  <article><span class="caps">01 &nbsp; / &nbsp; Before committing</span><h3>Confirm the handover</h3><p>Get the vacant possession date in writing. Allow an overlap or arrange temporary accommodation if the dates slip. Have an independent lawyer review the papers and any deposit terms first.</p></article>
+  <article><span class="caps">02 &nbsp; / &nbsp; Move in</span><h3>Use the rooms you have</h3><p>Keep existing services running. Try two desks in bedroom four and move the third into another room if chairs clash. Keep décor dry off site until storage is ready. Begin with lighting, furniture and paint.</p><a href="#house~8">Open the move-in plan →</a></article>
+  <article><span class="caps">03 &nbsp; / &nbsp; After checks</span><h3>Build the work garden</h3><p>Set out the drive, utilities and crane position together. Agree the offloading sequence before paving. Stagger the studio and container. Keep the remaining grass free until a vehicle turn has been tested.</p><a href="#gate~2~plan">See the proposed route →</a></article>
+ </div>
+ <section class="taskArea" aria-label="Viewing checklist">
+ <div class="visitTitle">
+  <p class="caps kicker">Viewing notes</p>
+  <h3>Check before you commit</h3>
+  <p id="progressText" role="status"></p><progress id="progress" value="0" max="12" aria-label="Items checked"></progress>
+  <p id="storageHint">Tick only what you’ve verified. Checks stay on this browser. Shared links open the checklist without your answers.</p>
+  <button id="copyPending">Copy outstanding items</button>
+ </div>
+ <div id="taskgroups"></div>
+ </section>
+ <div class="references">
+ <section>
+ <p class="caps kicker">For the agent</p>
+ <h3>Questions in Spanish</h3>
+ <p id="agentRequest" lang="es">Hola, nos interesa el chalet de Pago del Humo, referencia CAM4884. ¿Sigue disponible? ¿En qué fecha se podría entregar libre de ocupantes? ¿Nos podéis enviar el documento informativo abreviado, la nota simple actualizada, la referencia catastral y la documentación urbanística de la casa, el trastero y la piscina?
+
+¿Hay analítica reciente del agua del pozo y documentación de su autorización? ¿Cómo se gestionan las aguas residuales? ¿Está la parcela incluida en el proyecto de agua y saneamiento? ¿Hay cuotas, servidumbres o gastos pendientes? ¿Podéis confirmar los honorarios del comprador con IVA?
+
+¿Podríamos hacer una segunda visita con un técnico para medir la casa, comprobar los suministros y revisar el acceso lateral? Gracias.</p>
+ <button id="copySpanish">Copy message</button>
+ </section>
+ <section>
+ <p class="caps kicker">Local checks</p>
+ <h3>Ask about this parcel</h3>
+ <p>Request planning information using the cadastral reference. Ask about the permitted uses of the workshop, prefab office, storage and side access. Confirm the position of utility routes before siting any foundations.</p>
+ <a href="https://www.chiclana.es/areas-municipales/urbanismo-obra-y-vivienda/delegacion-de-urbanismo/servicios-y-tramites/solicitud-cedula-urbanistica" target="_blank" rel="noopener noreferrer">Chiclana planning certificate ↗</a>
+ <a href="https://www.chiclana.es/areas-municipales/urbanismo-obra-y-vivienda/delegacion-de-urbanismo/servicios-y-tramites/solicitud-licencia-urbanistica-obra-mayor" target="_blank" rel="noopener noreferrer">Municipal works guidance ↗</a>
+ <a href="https://www.chiclana.es/el-ayuntamiento/alcaldia/suministro-de-servicios-basicos" target="_blank" rel="noopener noreferrer">Water, sewerage and drainage plans ↗</a>
+ </section></div>
+</main>
 <footer class="frame">
- <div class="notes"><b>Concept only</b> &nbsp;The listing gives 2,400 m². The long shape and two gates follow the supplied views. A roughly 27 × 89 m footprint is assumed. The renders illustrate the proposal. Use the drawings for layout comparisons. Building positions, boundaries and dimensions are approximate. Confirm permissions, services and delivery access before ordering.</div>
+ <div class="notes"><b>Concept only</b> &nbsp;The listing gives 2,400 m². The sketches use the supplied views. The aerial render illustrates the design and simplifies the boundaries. The room dimensions and placements are assumptions. Confirm the survey, services, permissions and delivery routes before ordering.</div>
  <a href="master.webp" target="_blank" rel="noopener">Open proposed aerial <span aria-hidden="true">↗</span></a>
 </footer>
 <dialog id="viewer" aria-label="Enlarged image">
- <div id="bar"><span id="viewTitle"></span><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="exit" aria-label="Close image" autofocus><svg><use href="#close"/></svg></button></div>
+ <div id="bar"><span id="viewTitle"></span><a id="lightAd" href="https://www.idealista.com/pro/buganvillainmobiliariachiclana/inmueble/111321265/" target="_blank" rel="noopener noreferrer">Idealista ↗</a><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="exit" aria-label="Close image" autofocus><svg><use href="#close"/></svg></button></div>
  <div id="pan"><img id="large" alt="" draggable="false"></div>
  <div id="bottom"><button id="prevLarge" aria-label="Previous"><svg class="left"><use href="#arrow"/></svg></button><span id="caption"></span><button id="nextLarge" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>
 </dialog>
 <div id="message" role="status"></div>
-<noscript>Open <a href="drive-plan.svg">the site plan</a> or enable JavaScript to select a space.</noscript>
+<noscript>Open <a href="proposed-v4.svg">the site plan</a> or enable JavaScript to select a space.</noscript>
 </body></html>
