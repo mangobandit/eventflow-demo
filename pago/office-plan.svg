@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="office-title office-desc">
+<title id="office-title">Proposed garden studio floor plan</title>
+<desc id="office-desc">A 6 by 4 metre prefab with an assumed clear interior of 5.70 by 3.70 metres. Three 160 by 80 centimetre desks with 27-inch Studio Displays sit along the back wall. A low cabinet is on the left, the side entrance is on the right, and shaded glass faces the garden below.</desc>
+<defs>
+ <pattern id="office-floor" patternUnits="userSpaceOnUse" x="144" y="104" width="192" height="112">
+  <rect width="192" height="112" fill="#efe9da"/>
+  <path d="M0 0H192 M0 28H192 M0 56H192 M0 84H192 M0 0V28 M64 28V56 M123 56V84 M36 84V112" fill="none" stroke="#ded5c5" stroke-width="1.25"/>
+ </pattern>
+ <pattern id="office-wood" patternUnits="userSpaceOnUse" width="80" height="20">
+  <rect width="80" height="20" fill="#dbba8e"/>
+  <path d="M0 3C25 3 43 7 80 3 M0 9C20 11 50 9 80 9 M2 16L53 15" fill="none" stroke="#cda578" stroke-width="1"/>
+ </pattern>
+ <g id="office-workstation" stroke-linejoin="round">
+  <rect x="3" y="5" width="256" height="130" rx="3" fill="#634321" opacity=".14"/>
+  <rect x="0" y="0" width="256" height="128" rx="3" fill="url(#office-wood)" stroke="#84654a" stroke-width="2.5"/>
+  <path d="M3 122H253" stroke="#f1d8b8" stroke-width="2"/>
+  <path d="M20 14H236" stroke="#b28861" stroke-width="2"/>
+  <circle cx="128" cy="14" r="5" fill="#695743"/>
+  <path d="M128 14V28" stroke="#f8f5ec" stroke-width="2"/>
+  <!-- A 623 mm display on the desk centreline -->
+  <rect x="106" y="25" width="44" height="32" rx="3" fill="#eeefea" stroke="#696f6a" stroke-width="1.6"/>
+  <rect x="78" y="35" width="100" height="8" rx="2" fill="#afb6b5" stroke="#34453e" stroke-width="1.6"/>
+  <path d="M79 43H177" stroke="#253831" stroke-width="3"/>
+  <rect x="64" y="66" width="136" height="47" rx="6" fill="#9e684c" opacity=".84"/>
+  <rect x="92" y="76" width="72" height="20" rx="2" fill="#f8f5ec" stroke="#6b6861" stroke-width="1"/>
+  <path d="M96 80H160 M96 84H160 M96 88H160 M108 92H148" stroke="#969a94" stroke-width="1.8" stroke-dasharray="3.1 1.1"/>
+  <rect x="176" y="76" width="11" height="19" rx="5" fill="#f8f5ec" stroke="#6b6861" stroke-width="1"/>
+  <rect x="201" y="22" width="31.5" height="31.5" rx="5" fill="#d2d5ce" stroke="#666b65" stroke-width="1.5"/>
+  <path d="M205 50H228" stroke="#6d756e" stroke-width="1.8"/>
+  <!-- A task chair with shell, padded seat and arms -->
+  <ellipse cx="130" cy="216" rx="57" ry="49" fill="#564123" opacity=".10"/>
+  <path d="M128 202L98 162 M128 202L158 162 M128 202L177 218 M128 202L79 218 M128 202V251" stroke="#484f46" stroke-linecap="round" stroke-width="6"/>
+  <rect x="88" y="163" width="80" height="80" rx="21" fill="#758779" stroke="#243e34" stroke-width="3"/>
+  <rect x="95" y="170" width="66" height="63" rx="15" fill="none" stroke="#95a596" stroke-width="2"/>
+  <path d="M82 187V218 M174 187V218" stroke="#243e34" stroke-linecap="round" stroke-width="10"/>
+  <path d="M85 232C107 244 149 244 171 232L171 246Q128 266 85 246Z" fill="#445f51" stroke="#243e34" stroke-width="3"/>
+ </g>
+ <g id="office-leaf">
+  <path d="M0 2C-15 -12 -13 -34 0 -43C11 -26 11 -9 0 2Z" fill="currentColor"/>
+  <path d="M0 1L0 -31" stroke="#eef4d8" stroke-width="1.5" opacity=".48"/>
+ </g>
+ <g id="office-plant">
+  <circle cx="3" cy="6" r="33" fill="#503924" opacity=".12"/>
+  <circle r="30" fill="#bb7650" stroke="#91533a" stroke-width="2"/>
+  <circle r="24" fill="#68533b"/>
+  <use xlink:href="#office-leaf" transform="rotate(-25) scale(1.05)" color="#405d42"/>
+  <use xlink:href="#office-leaf" transform="rotate(32) scale(.93)" color="#698354"/>
+  <use xlink:href="#office-leaf" transform="rotate(90) scale(1.1)" color="#405f4c"/>
+  <use xlink:href="#office-leaf" transform="rotate(139) scale(.93)" color="#798b55"/>
+  <use xlink:href="#office-leaf" transform="rotate(192)" color="#4d734d"/>
+  <use xlink:href="#office-leaf" transform="rotate(245) scale(1.16)" color="#7f905d"/>
+  <use xlink:href="#office-leaf" transform="rotate(290) scale(.89)" color="#486449"/>
+  <use xlink:href="#office-leaf" transform="rotate(3) scale(.65)" color="#89a373"/>
+  <use xlink:href="#office-leaf" transform="rotate(117) scale(.66)" color="#5e7d51"/>
+  <use xlink:href="#office-leaf" transform="rotate(219) scale(.72)" color="#3e5a40"/>
+ </g>
+</defs>
+<rect width="1200" height="800" fill="#f8f5ec"/>
+<g fill="#243e34" font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+ <!-- Dimension strings and end ticks -->
+ <path d="M120 66V21 M1080 66V21 M104 40H519 M681 40H1096 M110 50L130 30 M1070 50L1090 30 M104 80H42 M104 720H42 M64 64V320 M64 480V736 M54 90L74 70 M54 730L74 710" fill="none" stroke="#6c7d6e" stroke-width="2"/>
+ <g font-size="32" font-weight="bold">
+  <text x="600" y="51">6.00 m</text>
+  <text transform="translate(75 400) rotate(-90)">4.00 m</text>
+ </g>
+ <rect x="144" y="104" width="912" height="592" fill="url(#office-floor)"/>
+ <path d="M120 720V80H1080V510H1056V104H144V696H158V720Z M1056 654H1080V720H1042V696H1056Z"/>
+ <g stroke="#243e34" fill="#d2e0d9">
+  <rect x="158" y="699" width="884" height="18" stroke-width="3.5"/>
+  <path d="M159 708H1041" stroke-width="2"/>
+  <path d="M379 698V718 M600 698V718 M821 698V718" stroke-width="9"/>
+ </g>
+ <path d="M158 726H1042" fill="none" stroke="#b45332" stroke-width="4" stroke-dasharray="16 6"/>
+ <path d="M1056 510A144 144 0 0 0 912 654" fill="none" stroke="#64756a" stroke-width="2.5" stroke-dasharray="6 4"/>
+ <path d="M1056 654H912V648H1056Z" fill="#c9996c" stroke="#243e34" stroke-width="2.5"/>
+ <path d="M918 642H934" stroke="#243e34" stroke-width="3"/>
+ <path d="M1162 582H1049 M1067 568L1049 582L1067 596" stroke="#b45332" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="1127" y="559" font-size="27" fill="#a24a2d" font-weight="bold">Entry</text>
+ <use xlink:href="#office-workstation" x="216" y="104"/>
+ <use xlink:href="#office-workstation" x="472" y="104"/>
+ <use xlink:href="#office-workstation" x="728" y="104"/>
+ <rect x="237" y="173" width="31" height="42" rx="1" transform="rotate(-8 252 194)" fill="#f9f4e3" stroke="#bba584" stroke-width="2"/>
+ <path d="M239 182L259 179 M240 188L260 185 M241 194L255 192" stroke="#988a72" stroke-width="1.5"/>
+ <g stroke="#895841" stroke-width="2"><path d="M702 188C715 175 716 200 702 194" fill="none"/><circle cx="694" cy="190" r="11" fill="#fffaf1"/></g>
+ <circle cx="694" cy="190" r="7" fill="#8b5836"/>
+ <use xlink:href="#office-plant" transform="translate(755 143) scale(.55)"/>
+ <use xlink:href="#office-plant" transform="translate(998 297) scale(1.18)"/>
+ <!-- A shallow 350 mm deep side cupboard -->
+ <rect x="147" y="298" width="58" height="307" fill="#695039" opacity=".14"/>
+ <rect x="145" y="293" width="55" height="304" fill="url(#office-wood)" stroke="#84654a" stroke-width="2.5"/>
+ <path d="M194 294V596 M194 394H200 M194 496H200 M200 334V354 M200 435V455 M200 537V557" stroke="#705740" stroke-width="3"/>
+ <text transform="translate(181 445) rotate(-90)" font-size="25" font-weight="bold">Storage</text>
+ <g>
+  <text x="600" y="460" font-size="36" font-weight="bold">Three desks</text>
+  <text x="600" y="503" font-size="32">160 × 80 cm each</text>
+  <text x="600" y="546" font-size="32">27″ Studio Displays</text>
+  <path d="M558 578H642" stroke="#b45332" stroke-width="3.5"/>
+  <text x="600" y="627" font-size="30">Approx. 5.70 × 3.70 m inside</text>
+ </g>
+ <text x="600" y="774" fill="#a24a2d" font-size="31" font-weight="bold">Garden glazing with solar control</text>
+</g>
+</svg>

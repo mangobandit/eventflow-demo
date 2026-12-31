@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="700" viewBox="0 0 1050 700" role="img" aria-labelledby="title description">
+ <title id="title">Workshop and décor store</title>
+ <desc id="description">Concept layout of an eight by seven metre two-bay garage with rear workbench, a four-wheel drive and a Seven-sized car. A two metre gap separates it from a twenty-foot shipping container with shelving. Both open onto the same loading court.</desc>
+ <defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#243e34}
+    .heading{font-size:35px;font-weight:bold;letter-spacing:-.7px}
+    .small{font-size:15px;font-weight:bold;letter-spacing:1.75px}
+    .dim{font-size:21px;font-weight:bold;text-anchor:middle}
+    .caption{font-size:19px;font-weight:bold;text-anchor:middle}
+    .accent{fill:#b45332}
+    .rule{stroke:#708279;stroke-width:1.4;fill:none}
+    .outline{stroke:#243e34;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .guide{fill:none;stroke:#b45332;stroke-width:1.8;stroke-dasharray:6 5}
+  </style>
+  <pattern id="grid" width="60" height="60" x="152" y="144" patternUnits="userSpaceOnUse">
+   <path d="M60 0H0V60" fill="none" stroke="#deded0" stroke-width="1.25"/>
+  </pattern>
+  <pattern id="rib" width="8" height="11" patternUnits="userSpaceOnUse">
+    <path d="M0 5H8" stroke="#84968a" stroke-width="2.2"/>
+  </pattern>
+  <g id="bay">
+    <path d="M-91 563V388M91 563V388" fill="none" stroke="#97a79a" stroke-dasharray="7 7" stroke-width="1.6"/>
+    <path d="M-91 558H91" stroke="#b45332" stroke-width="6"/>
+    <path d="M-91 566H91" stroke="#b45332" stroke-width="1.6"/>
+    <path d="M-9 598L0 588 9 598M0 588V614" stroke="#b45332" stroke-width="2.8" fill="none"/>
+  </g>
+  <g id="racks" stroke-linejoin="round">
+    <rect x="0" y="0" width="29" height="312" rx="1" fill="#d2af88" stroke="#816846" stroke-width="1.6"/>
+    <g stroke="#816846" fill="#efe4d1" stroke-width="1">
+      <rect x="3" y="4" width="23" height="20" rx="2"/><rect x="3" y="27" width="23" height="20" rx="2"/>
+      <rect x="4" y="57" width="21" height="41" rx="2" fill="#d3d8c3"/>
+      <circle cx="14.5" cy="118" r="9"/><circle cx="14.5" cy="142" r="8"/>
+      <rect x="3" y="161" width="23" height="20" rx="2"/><rect x="3" y="184" width="23" height="19" rx="2"/>
+      <rect x="4" y="213" width="21" height="41" rx="2" fill="#d3d8c3"/>
+      <rect x="3" y="265" width="23" height="18" rx="2"/><rect x="3" y="286" width="23" height="22" rx="2"/>
+    </g>
+    <path d="M0 52H29M0 104H29M0 156H29M0 208H29M0 260H29" stroke="#816846" stroke-width="2"/>
+  </g>
+ </defs>
+ <rect width="1050" height="700" fill="#f8f5ec"/>
+ <text x="52" y="54" class="heading">Workshop &amp; décor store</text>
+ <text x="998" y="51" class="small accent" text-anchor="end">CONCEPT  /  EXTERNAL SIZES</text>
+ <path d="M52 78H998" class="rule" opacity=".55"/>
+ <!-- Dimension strings and centred ticks -->
+ <path class="rule" d="M152 117H632M632 117H752M752 117H898.4M152 108V135M632 108V135M752 108V190M898.4 108V190M145 124l14-14M625 124l14-14M745 124l14-14M891.4 124l14-14M113 144V564M104 144H144M104 564H144M106 151l14-14M106 571l14-14M937 200.4V564M906 200.4H946M906 564H946M930 207.4l14-14M930 571l14-14"/>
+ <g fill="#f8f5ec">
+  <rect x="352" y="102" width="80" height="30"/><rect x="643" y="102" width="98" height="30"/>
+  <rect x="777" y="102" width="96" height="30"/><rect x="93" y="319" width="40" height="70"/>
+  <rect x="918" y="334" width="38" height="95"/>
+ </g>
+ <text x="392" y="124" class="dim">8 m</text>
+ <text x="692" y="124" class="dim accent">2 m gap</text>
+ <text x="825.2" y="124" class="dim">2.44 m</text>
+ <text transform="translate(113 354) rotate(-90)" y="7" class="dim">7 m</text>
+ <text transform="translate(937 382) rotate(-90)" y="7" class="dim">6.06 m</text>
+ <!-- Common apron and building envelope. All dimensions use 60 SVG units per metre. -->
+ <rect x="52" y="571" width="946" height="106" rx="5" fill="#ebe0ce"/>
+ <rect x="152" y="144" width="480" height="420" fill="#eeeee2"/>
+ <rect x="152" y="144" width="480" height="420" fill="url(#grid)"/>
+ <path d="M181 559H157V149H627V559H603M363 559H421" stroke="#243e34" stroke-width="10" fill="none"/>
+ <path d="M392 213V542" class="rule" stroke-dasharray="7 8" opacity=".7"/>
+ <use href="#bay" x="272"/><use href="#bay" x="512"/>
+ <!-- Workshop bench and two rolling tool cabinets -->
+ <g stroke="#776348" stroke-width="1.8" fill="#d9b891">
+   <rect x="166" y="157" width="452" height="42" rx="3"/>
+   <path d="M235 157V199M549 157V199"/>
+   <rect x="173" y="164" width="54" height="28" rx="2" fill="#bc795b"/>
+   <rect x="557" y="164" width="54" height="28" rx="2" fill="#bc795b"/>
+   <path d="M178 172h44M178 178h44M178 184h44M562 172h44M562 178h44M562 184h44"/>
+ </g>
+ <text x="392" y="185" class="caption">Workbench &amp; tools</text>
+ <!-- Four-wheel drive, viewed from above -->
+ <g transform="translate(272 222)" class="outline">
+   <rect x="-53" y="0" width="106" height="275" rx="16" fill="#6c8171"/>
+   <rect x="-45" y="2" width="90" height="7" rx="3" fill="#273c34"/>
+   <rect x="-55" y="22" width="8" height="44" rx="3" fill="#283a32"/>
+   <rect x="47" y="22" width="8" height="44" rx="3" fill="#283a32"/>
+   <rect x="-55" y="205" width="8" height="44" rx="3" fill="#283a32"/>
+   <rect x="47" y="205" width="8" height="44" rx="3" fill="#283a32"/>
+   <path d="M-43 18Q0 11 43 18L40 64Q0 57 -40 64Z" fill="#8ea090"/>
+   <path d="M-46 70Q0 62 46 70L38 102H-38Z" fill="#344b44"/>
+   <path d="M-38 74Q0 68 39 74" stroke="#a9bcb0" fill="none" stroke-width="2.5"/>
+   <path d="M-47 83l-12-5-4 9 13 6M47 83l12-5 4 9-13 6" fill="#506657"/>
+   <path d="M-46 96L-38 112V232L-46 243ZM46 96L38 112V232L46 243Z" fill="#344b44"/>
+   <rect x="-35" y="105" width="70" height="127" rx="9" fill="#879980"/>
+   <g stroke="#4a6458" fill="none" stroke-width="2.3">
+    <path d="M-26 113V224M-13 113V224M0 113V224M13 113V224M26 113V224"/>
+    <path d="M-35 127H35M-35 210H35" stroke="#243e34" stroke-width="4"/>
+   </g>
+   <path d="M-38 237H38L43 256H-43Z" fill="#344b44"/>
+   <rect x="-42" y="269" width="84" height="9" rx="3" fill="#344b44"/>
+   <path d="M-46 260h15M46 260H31" stroke="#d78965" stroke-width="5"/>
+   <path d="M-41 11H-21M41 11H21" stroke="#f8eaca" stroke-width="4"/>
+ </g>
+ <text x="272" y="534" class="caption">4×4 bay</text>
+ <!-- Open-wheel roadster with twin seats and an exposed front suspension -->
+ <g transform="translate(512 256)" class="outline">
+   <path d="M-42 26L0 40 42 26M-42 50L0 38 42 50M-45 38H45M-43 167H43" fill="none" stroke-width="4"/>
+   <rect x="-48" y="17" width="15" height="43" rx="7" fill="#374b44"/>
+   <rect x="33" y="17" width="15" height="43" rx="7" fill="#374b44"/>
+   <rect x="-49" y="145" width="19" height="46" rx="8" fill="#374b44"/>
+   <rect x="30" y="145" width="19" height="46" rx="8" fill="#374b44"/>
+   <path d="M-18 4Q0 -2 18 4L31 109V142Q50 143 50 164V188Q46 203 31 204H-31Q-46 203-50 188V164Q-50 143-31 142V109Z" fill="#b85d3e"/>
+   <path d="M-16 8H16M-24 96H24M-45 154h10v32h-10M45 154H35V186H45" stroke="#d89772" fill="none" stroke-width="3"/>
+   <path d="M-5 3H5V96H-5Z" fill="#f3e5cd" stroke="none"/>
+   <path d="M-28 95H28L30 110H-30Z" fill="#9cbab2"/>
+   <rect x="-27" y="113" width="54" height="60" rx="7" fill="#394e47"/>
+   <rect x="-23" y="129" width="20" height="36" rx="7" fill="#d6b087"/>
+   <rect x="3" y="129" width="20" height="36" rx="7" fill="#d6b087"/>
+   <circle cx="12" cy="122" r="6" fill="none" stroke="#d7d2c4"/>
+   <path d="M-30 177H30M-31 179V201M31 179V201" stroke-width="4" fill="none"/>
+   <path d="M-5 180H5V203H-5Z" fill="#f3e5cd" stroke="none"/>
+   <circle cx="-24" cy="20" r="5" fill="#fff1d2"/><circle cx="24" cy="20" r="5" fill="#fff1d2"/>
+ </g>
+ <text x="512" y="534" class="caption">Seven bay</text>
+ <!-- Container, two runs of event storage and outward opening cargo doors -->
+ <text x="825.2" y="157" class="caption">20 ft</text>
+ <text x="825.2" y="180" class="caption">container</text>
+ <rect x="752" y="200.4" width="146.4" height="363.6" fill="#e1e6d9"/>
+ <path d="M756 564V204.4H894.4V564" fill="none" stroke="#243e34" stroke-width="8"/>
+ <rect x="753" y="209" width="6" height="350" fill="url(#rib)"/>
+ <rect x="891.4" y="209" width="6" height="350" fill="url(#rib)"/>
+ <use href="#racks" x="764" y="215"/>
+ <use href="#racks" transform="translate(886.4 527) scale(-1 -1)"/>
+ <text class="caption" transform="translate(832 373) rotate(-90)">Event décor racks</text>
+ <path d="M825.2 564A69.2 69.2 0 0 1 756 633.2M825.2 564A69.2 69.2 0 0 0 894.4 633.2" class="guide"/>
+ <path d="M756 564V633.2M894.4 564V633.2" stroke="#b45332" stroke-width="5"/>
+ <circle cx="756" cy="564" r="4.3" fill="#243e34"/><circle cx="894.4" cy="564" r="4.3" fill="#243e34"/>
+ <text x="392" y="647" text-anchor="middle" class="small">SHARED LOADING COURT</text>
+ <text x="825" y="657" class="small accent" text-anchor="middle">DOUBLE DOORS</text>
+</svg>

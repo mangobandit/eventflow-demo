@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f7f0">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>Pago del Humo · The garden plan</title>
+<meta name="description" content="An illustrated garden and renovation concept. Explore ten spaces, from the braai terrace to the prefabricated office.">
+<link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="aerial.webp" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23243e34'/%3E%3Cpath d='M6 22V12L16 5L26 12V24H6Z' fill='none' stroke='%23f8f6ef' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="guide.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 1 0-7l3-3a5 5 0 1 1 7 7l-3 3m-7-4-6 6a5 5 0 0 0 7 7l4-4a5 5 0 0 0 0-7" transform="translate(0 -1) scale(.96)"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M19.5 10c0 5-7.5 12-7.5 12S4.5 15 4.5 10a7.5 7.5 0 1 1 15 0Z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+</svg>
+<header><div class="frame hdr">
+<div class="brand">M <span>×</span> C</div>
+<h1>Pago del Humo</h1>
+<p class="caps intro">Garden concept &nbsp; / &nbsp; 2,400 m²</p>
+<button class="copy" id="share" type="button" aria-label="Copy a link to this view"><svg><use href="#copy"/></svg><span>Copy link</span></button>
+</div></header>
+<main class="frame">
+<section class="plot" id="plot" aria-label="Explore the plot">
+ <div class="toolbar">
+ <div class="toggle" role="group" aria-label="Choose a view">
+ <button id="aerial" aria-pressed="true">Aerial</button><button id="plan" aria-pressed="false">Site plan</button>
+ </div>
+ <button class="pinSwitch" id="markers" aria-pressed="true" aria-label="Show numbered pins"><svg><use href="#pin"/></svg>Pins</button>
+ <button class="expand" id="mapFull" aria-label="Expand plot"><svg><use href="#fullscreen"/></svg></button>
+ </div>
+ <div class="canvas" id="canvas">
+ <img id="map" src="aerial.webp" alt="Concept aerial of the whole garden. House and pool on the left, prefab office, double workshop and storage on the right, with a drive to the orchard." width="1024" height="1536" fetchpriority="high">
+ <div id="pins"></div>
+ </div>
+ <p class="hint" id="mapHint">Tap a number to explore the 2,400 m² plot.</p>
+</section>
+<section class="tour" id="selected" aria-label="Selected space">
+ <div class="line"><p class="caps" id="eyebrow"></p><button id="backMap"><svg><use href="#arrow"/></svg> Plot</button></div>
+ <h2 tabindex="-1" id="title"></h2>
+ <div class="slide">
+  <button id="photoButton" aria-label="View larger image"><img src="prefab.webp" width="1536" height="1024" id="photo" alt="Timber garden office"><span class="maximise"><svg><use href="#fullscreen"/></svg></span></button>
+  <div class="slideNav"><button id="prev" aria-label="Previous image"><svg class="left"><use href="#arrow"/></svg></button><span id="counter"></span><button id="next" aria-label="Next image"><svg><use href="#arrow"/></svg></button></div>
+ </div>
+ <div id="views" aria-label="Select an image" role="group"></div>
+ <p id="description" aria-live="polite"></p>
+ <div class="indexline"><h3 class="caps">All ten spaces</h3><span>Choose an area</span></div>
+ <nav id="index" aria-label="Spaces"></nav>
+</section>
+</main>
+<footer class="frame">
+ <div class="notes"><b>Concept only</b> &nbsp;The listing gives 2,400 m². This study assumes a 40 × 60 m plot. The renders show design ideas. Building positions, boundaries and dimensions are approximate. Confirm permissions, services and delivery access before ordering.</div>
+ <a href="aerial.webp" target="_blank" rel="noopener">Open full aerial <span aria-hidden="true">↗</span></a>
+</footer>
+<dialog id="viewer" aria-label="Enlarged image">
+ <div id="bar"><span id="viewTitle"></span><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="exit" aria-label="Close image" autofocus><svg><use href="#close"/></svg></button></div>
+ <div id="pan"><img id="large" alt="" draggable="false"></div>
+ <div id="bottom"><button id="prevLarge" aria-label="Previous"><svg class="left"><use href="#arrow"/></svg></button><span id="caption"></span><button id="nextLarge" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+<div id="message" role="status"></div>
+<noscript>Open <a href="site.svg">the site plan</a> or enable JavaScript to select a space.</noscript>
+</body></html>
