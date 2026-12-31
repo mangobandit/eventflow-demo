@@ -2,8 +2,8 @@
 const $ = id => document.getElementById(id);
 const areas = [
  ['house','The main house','Four bedrooms · One family bath',[55,40],[360,430],
-  'Keep the twin arches, fireplace and four bedrooms. A low walnut unit, warm plaster and one bold canvas tie the lounge to the kitchen. The curved openings can stay while the finishes change.',
-  [['living','Lounge'],['dining','Dining'],['kitchen','Kitchen'],['porch','Porch'],['suite','Main bedroom'],['guest','Guest room'],['bath','Bathroom'],['house-move.svg','Floor plan'],['sofa','Blue hour'],['gallery','Entry'],['peninsula','From the kitchen'],['wardrobe','Dressing area'],['linen','Laundry'],['twinroom','Twin room'],['flex','First desks'],['lounge','Open lounge'],['oak','Olive kitchen']]],
+  'Keep the twin arches, fireplace and all four bedrooms, with a nursery opposite the main bedroom. A low walnut unit, warm plaster and one bold canvas tie the lounge to the kitchen. The curved openings can stay while the finishes change.',
+  [['living','Lounge'],['dining','Dining'],['kitchen','Kitchen'],['porch','Porch'],['suite','Main bedroom'],['nursery','Nursery'],['bath','Bathroom'],['house-move.svg','Floor plan'],['sofa','Blue hour'],['gallery','Entry'],['peninsula','From the kitchen'],['wardrobe','Dressing area'],['linen','Laundry'],['twinroom','Twin room'],['flex','First desks'],['lounge','Open lounge'],['oak','Olive kitchen']]],
  ['braai','The braai terrace','Charcoal · Table for eight',[35,55],[-106,520],
   'Reuse the existing outdoor kitchen for prep and drinks if the services check out. Set a freestanding adjustable charcoal braai out on open paving. Keep the table for eight under shade and leave a path clear to the pool.',
   [['terrace','Terrace'],['coals','Coal control'],['garden-pool','From the pool'],['terrace-v3.svg','Layout']]],
@@ -76,9 +76,9 @@ const notes = {
  'oak':'An induction hob sits on the back wall, with a sink under the side window and an oak peninsula for prep. Drawers on the dining side hold the plates used on the terrace.',
  'porch':'A sofa and woven shades turn the glazed porch into a second sitting room. Leave the door to the terrace free for carrying food outside.',
  'suite':'Warm timber, deep olive and linen carry the living room palette into the main bedroom. The plan keeps the shared bathroom close by.',
- 'guest':'The smaller rooms stay flexible. A compact bed, full-height storage and a reading light keep the floor clear.',
+ 'nursery':'Bedroom two, just across the hall from the main bedroom, becomes the nursery. The oak cot sits against the safari mural, with a rocking chair by the window and a changing chest beside the wardrobe.',
  'bath':'One family bathroom combines a walk-in shower, a wide vanity and concealed laundry. The green glazed tile repeats the kitchen finish.',
- 'house-move.svg':'A move-in sketch based on the photos. The 9.6 × 14.6 m shell includes a porch. It does not establish the advertised 136 m² usable area. Keep the twin arches, locate the washer and try two desks in bedroom four before adding a third.',
+ 'house-move.svg':'The nursery is at the top left, opposite the main bedroom. The twin room stays beside it, with temporary desks in bedroom four. The 9.6 × 14.6 m outline includes the porch and is an estimate from photos.',
  'coals':'The reference is the freestanding Boretti Carbone 2.0. Raise or lower the charcoal rack to change the distance to the food and use the vents to adjust the heat. The illustration shows the type of grill.',
  'terrace-v3.svg':'On a proposed 16 × 8 m terrace, leave a 1.25 m path from the porch towards the pool. The dashed outline allows 3 m from the grill to combustible materials. Keep that area open to the sky.',
  'pavilion':'Timber screens shade the garden glazing. A separate path connects the studio to the house so nobody needs to walk through the loading area on the way to a desk.',
@@ -93,18 +93,18 @@ const notes = {
 };
 const mobile = matchMedia('(max-width:760px)');
 const mainViews = [['master','Proposed drive'],['open','No side drive'],['proposed-v4.svg','Proposed access plan'],['unpaved-v4.svg','Plan without new drive'],['existing-v4.svg','Today · Existing features only']];
-const url = file => file.includes('.') ? file : file+'.webp';
+const url = file => file==='house-move.svg' ? file+'?v=5' : file.includes('.') ? file : file+'.webp';
 let today=false,current=0, slide=0, route=true, plan=false, pins=true, viewingMap=false, zoom=1, initial=true;
 const viewer=$('viewer'),pan=$('pan'),large=$('large');
 const collections={
  interiors:{
   heading:'Inside the house & studio',
-  intro:'The original twin arches set the rhythm for the house. Explore the living spaces, bedrooms and work areas, then compare the wider opening at the end.',
+  intro:'Explore the living spaces, nursery, bedrooms and studio. The last three views show an alternative to the original twin arches.',
   items:[
    ['living','Lounge with twin arches','house'],['kitchen','Oak & stone kitchen','house'],['peninsula','From the peninsula','house'],
    ['sofa','Lounge at blue hour','house'],['gallery','Entrance hall','house'],['porch','The glazed porch','house'],
    ['suite','Main bedroom','house'],['wardrobe','Dressing niche','house'],['twinroom','Twin guest room','house'],
-   ['guest','Guest bedroom','house'],['bath','Family bathroom','house'],['linen','Bathroom laundry','house'],
+   ['nursery','Nursery','house'],['bath','Family bathroom','house'],['linen','Bathroom laundry','house'],
    ['flex','Temporary desks','house'],['studio','Garden studio for three','office'],['coffee','The kitchenette','office'],
    ['wc','Studio WC','office'],['tools','Tool wall & rolling bench','workshop'],['decor','Inside the 20 ft container','container'],
    ['lounge','Wider opening · Lounge','house'],['dining','Wider opening · Dining','house'],['oak','Wider opening · Kitchen','house']
@@ -122,7 +122,7 @@ const collections={
  },
  plans:{
   heading:'Plans & clearances',
-  intro:'Start with the existing garden and the move-in floor plan. Compare the proposed staggered studio and storage area with or without a side drive. All sizes and positions need checking.',
+  intro:'The move-in plan puts the nursery opposite the main bedroom. Compare the proposed staggered studio and storage area with or without a side drive. All sizes and positions need checking.',
   items:[
    ['existing-v4.svg','The plot today','gate'],['house-move.svg','Move-in floor plan','house'],['proposed-v4.svg','New driveway option','loading'],
    ['studio-v2.svg','Three desks, WC & kitchenette','office'],['toolroom.svg','The tool workshop','workshop'],['decor.svg','Trolley aisle & shelving','container'],
@@ -149,7 +149,7 @@ function switchMode(next){
    const card=document.createElement('article');
    const btn=document.createElement('button'),img=document.createElement('img'),title=document.createElement('span');
    const zone=areas.find(z=>z.slug===slug);
-   if(['sofa','gallery','peninsula','wardrobe','linen','flex','twinroom'].includes(file)){
+   if(['sofa','gallery','peninsula','wardrobe','linen','flex','twinroom','nursery'].includes(file)){
      const flag=document.createElement('span');flag.className='fresh';flag.textContent='New';btn.append(flag)
    }
    const more=document.createElement('a');
@@ -222,10 +222,12 @@ function changeSlide(n){
  const enlarged=wider.includes(slide);
  onOff($('remodel'),enlarged);onOff($('layout'),slide===7);onOff($('retained'),!enlarged&&slide!==7);
  $('views').hidden=current===0&&slide===7;
- $('whatToFind').textContent=compareHints[current];
- $('eyebrow').textContent=zone.number+'  /  '+(current===0?(enlarged?'Optional remodel':slide===7?'Move-in sketch':'Four bedrooms · Retain both arches'):zone.tag);
+ const nurseryView=file==='nursery', housePlan=file==='house-move.svg';
+ $('whatToFind').textContent=nurseryView?'Compare the bedroom window and wardrobe with the listing photos.':housePlan?'Check the hall, bedroom doors and window positions.':compareHints[current];
+ $('seeNursery').hidden=!housePlan;
+ $('eyebrow').textContent=zone.number+'  /  '+(current===0?(enlarged?'Optional remodel':slide===7?'Move-in sketch':nurseryView?'Bedroom 2 · Nursery':'Four bedrooms · Retain both arches'):zone.tag);
  $('description').textContent=primary?zone.copy:notes[file]||zone.copy;
- $('checkText').textContent=checks[current];
+ $('checkText').textContent=nurseryView?'Measure the wall for the cot and the space beside the wardrobe for the changing chest. Check that the chair can rock freely and both doors open fully.':housePlan?'Confirm the room dimensions and door swings before ordering furniture. This sketch does not establish the advertised 136 m² of usable space.':checks[current];
  $('safety').hidden=zone.slug!=='braai';
  if(['proposed-v4.svg','unpaved-v4.svg','existing-v4.svg'].includes(file)){
    today=file==='existing-v4.svg';if(today)plan=true;
@@ -290,6 +292,7 @@ $('existing').onclick=()=>setMap(4);
 $('retained').onclick=()=>changeSlide(0);
 $('remodel').onclick=()=>changeSlide(15);
 $('layout').onclick=()=>changeSlide(7);
+$('seeNursery').onclick=()=>changeSlide(5);
 function moveSlide(step){
  if(current!==0){changeSlide(slide+step);return}
  const order=[...retained,...wider,7];
@@ -309,7 +312,7 @@ const viewingGroups=[
  'Check contracted power, electrical condition, cooling, heating and chimney with a technician. Verify fibre availability and test a video call.',
  'Have an independent surveyor check damp, roof, cracks, drainage, pool equipment and the condition of the rear store.']],
  ['Measure before ordering',[
- 'Measure both kitchen arches, the window, peninsula and door swings. Match the four bedrooms and bathroom to a measured floor plan.',
+ 'Measure both kitchen arches, the window, peninsula and door swings. Check the nursery wall, window and wardrobe against the measured floor plan.',
  'Try a 2.8 m desk run in the largest spare room. Mark out chairs and check the door and wardrobe still open.',
  'Locate the pool wall, WC, shower and outdoor prep area. Verify an open-air grill position with the required clearance and local fire conditions.',
  'Check the clear side gate width, ditch, overhead lines, turning path, loading apron and crane reach with the haulier. The ground inside the gate is unpaved.',

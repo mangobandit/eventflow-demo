@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="1640" viewBox="0 0 1120 1640" role="img" aria-labelledby="house-title house-desc">
-<title id="house-title">Pago del Humo, move-in plan with temporary office</title>
-<desc id="house-desc">Layout inferred from photographs, for architect review. The assumed 9.6 by 14.6 metre shell includes a porch with glazed side windows and open front arches. The temporary office in bedroom 4 uses two 140 by 70 centimetre desks and a movable third desk of 120 by 65 centimetres. The existing kitchen arches, peninsula, glass-block shower screen and washing machine are retained. A central hall links three smaller bedrooms to the left and the main bedroom, one family bathroom with laundry, kitchen and living rooms to the right. Doors and window positions need a measured survey.</desc>
+<title id="house-title">Pago del Humo, move-in plan with nursery and temporary office</title>
+<desc id="house-desc">Layout inferred from photographs, for architect review. The assumed 9.6 by 14.6 metre shell includes a porch with glazed side windows and open front arches. The temporary office in bedroom 4 uses two 140 by 70 centimetre desks and a movable third desk of 120 by 65 centimetres. The existing kitchen arches, peninsula, glass-block shower screen and washing machine are retained. The nursery in bedroom 2 is opposite the main bedroom. The twin room and temporary office are also on the left of the hall. The bathroom, kitchen and living rooms are on the right. Doors and window positions need a measured survey.</desc>
 <defs>
 <pattern id="house-wood" patternUnits="userSpaceOnUse" width="65" height="15">
 <rect width="65" height="15" fill="#dcbd93"/>
@@ -186,22 +186,50 @@
 <path d="M-42 -5v8" stroke="#816141" stroke-width="1.7" fill="none" stroke-dasharray="none"/>
 </g>
 </g>
-<g transform="translate(58 26) rotate(0)">
-<rect x="3" y="5" width="150" height="200" rx="5" fill="#c7c5ad" stroke="none" stroke-width="0"/>
-<rect x="0" y="0" width="150" height="200" rx="4" fill="#fdfaf0" stroke="#807667" stroke-width="1.8"/>
-<rect x="0" y="-3" width="150" height="7" rx="2" fill="#ad7f55" stroke="#715440" stroke-width="1"/>
-<rect x="3" y="55" width="144" height="142" rx="2" fill="#ddd1bb" stroke="none" stroke-width="1"/>
-<rect x="3" y="149" width="144" height="32" rx="0" fill="#939f81" stroke="none" stroke-width="1.6"/>
-<path d="M4 155H146 M4 174H146" stroke="#f8f2e0" stroke-width="1" fill="none" stroke-dasharray="none"/>
-<rect x="1" y="48" width="148" height="14" rx="3" fill="#efe6d5" stroke="#baa88b" stroke-width="1.3"/>
-<rect x="7" y="11" width="65" height="30" rx="6" fill="#fffcf3" stroke="#b7ab96" stroke-width="1.2"/>
-<rect x="79" y="11" width="65" height="30" rx="6" fill="#fffcf3" stroke="#b7ab96" stroke-width="1.2"/>
-</g>
-<g transform="translate(290 22) rotate(0)">
-<rect x="0" y="0" width="60" height="197" rx="1" fill="url(#house-wood)" stroke="#8b684b" stroke-width="1.7"/>
-<path d="M0 0H60 M4 24.833333333333336v16" stroke="#977451" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
-<path d="M0 65.66666666666667H60 M4 90.5v16" stroke="#977451" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
-<path d="M0 131.33333333333334H60 M4 156.16666666666666v16" stroke="#977451" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
+<g id="nursery">
+ <title>Nursery opposite the main bedroom</title>
+ <desc>The cot is against the mural wall. A rocker sits by the window, with a round rug in the middle and a changing chest and wardrobe along the right wall.</desc>
+ <g id="nursery-rug">
+  <circle cx="179" cy="215" r="77" fill="#cabfa0" opacity=".58"/>
+  <circle cx="177" cy="212" r="77" fill="#fcf5e5" stroke="#dacba7" stroke-width="1.8"/>
+  <circle cx="177" cy="212" r="66.2" fill="none" stroke="#c69455" stroke-width="5.2" stroke-dasharray="27.35 7.31"/>
+  <circle cx="177" cy="212" r="66.2" fill="none" stroke="#89926c" stroke-width="5.2" stroke-dasharray="27.35 76.64" stroke-dashoffset="-34.66"/>
+  <circle cx="177" cy="212" r="52" fill="none" stroke="#eadfc8" stroke-width="1.5"/>
+ </g>
+ <g id="nursery-cot" transform="translate(101 33)">
+  <title>Oak cot</title>
+  <rect x="3" y="5" width="126" height="68" rx="12" fill="#4a3f22" opacity=".15"/>
+  <rect width="126" height="68" rx="12" fill="url(#house-wood)" stroke="#885d38" stroke-width="2"/>
+  <rect x="6" y="6" width="114" height="56" rx="7" fill="#fffdf3" stroke="#a5774c" stroke-width="1.6"/>
+  <path d="M12 3H114M12 65H114M3 11V57M123 11V57" stroke="#88603e" stroke-width="4" stroke-dasharray="1.7 5.5" fill="none"/>
+  <text x="63" y="41" font-size="21" font-weight="600" fill="#634831">Cot</text>
+ </g>
+ <g id="nursery-rocker" transform="translate(77 157) rotate(-60)">
+  <title>Upholstered rocking chair</title>
+  <rect x="-32" y="-45" width="6" height="90" rx="3" fill="#9c6640"/>
+  <rect x="26" y="-45" width="6" height="90" rx="3" fill="#9c6640"/>
+  <rect x="-39" y="-40" width="78" height="79" rx="27" fill="#f3e7d4" stroke="#a98f6c" stroke-width="1.8"/>
+  <rect x="-26" y="-24" width="52" height="61" rx="13" fill="#fffaf0" stroke="#c0ac90" stroke-width="1.4"/>
+  <path d="M-39 19V-10Q-39-41-8-41H8Q39-41 39-10V19C39 28 26 28 26 19V-5Q26-22 8-22H-8Q-26-22-26-5V19C-26 28-39 28-39 19Z" fill="#fffbef" stroke="#ae9578" stroke-width="1.7"/>
+  <rect x="-19" y="-22" width="38" height="16" rx="5" fill="#919668" stroke="#757553" stroke-width="1.4"/>
+ </g>
+ <g id="nursery-basket" transform="translate(54 237)">
+  <circle r="19" fill="#dab079" stroke="#946f46" stroke-width="1.8"/>
+  <circle r="14" fill="#aa7850" stroke="#f4d0a6" stroke-dasharray="2 3" stroke-width="2.8"/>
+  <path d="M-9-6L-7 9M-2-9L0 8M3-6L8 5" stroke="#f9e3b2" stroke-width="4"/>
+ </g>
+ <g id="nursery-changing-chest" transform="translate(291 25)">
+  <title>Changing chest</title>
+  <rect width="57" height="90" rx="5" fill="url(#house-wood)" stroke="#886144" stroke-width="1.8"/>
+  <rect x="5" y="6" width="45" height="78" rx="6" fill="#fff9eb" stroke="#ac8e68" stroke-width="1.4"/>
+  <path d="M13 11V79 M42 11V79" fill="none" stroke="#dacbb0" stroke-width="3" stroke-linecap="round"/>
+  <text transform="translate(33 45)rotate(-90)" font-weight="600" font-size="15" fill="#634831">Change</text>
+ </g>
+ <g id="nursery-wardrobe" transform="translate(290 120)">
+  <title>Oak wardrobe</title>
+  <rect width="60" height="118" rx="1" fill="url(#house-wood)" stroke="#8b684b" stroke-width="1.7"/>
+  <path d="M0 59H60M5 22v15M5 81v15" fill="none" stroke="#977451" stroke-width="2"/>
+ </g>
 </g>
 <g transform="translate(46 367) rotate(0)">
 <rect x="3" y="5" width="90" height="190" rx="5" fill="#c7c5ad" stroke="none" stroke-width="0"/>
@@ -261,13 +289,13 @@
 <path d="M0 156H60 M4 174v16" stroke="#977451" stroke-width="1.5" fill="none" stroke-dasharray="none"/>
 </g>
 <use xlink:href="#house-plant" transform="translate(891 315) rotate(0) scale(0.73)"/>
-<g transform="translate(146 282) rotate(0)">
+<g transform="translate(174 305) rotate(0)">
 <rect x="-91.5" y="-19.71" width="183" height="39.15" rx="6" fill="#fcfaf3" stroke="none" stroke-width="0"/>
-<text x="0" y="9.45" font-size="27" fill="#243e34" font-weight="700">Bedroom 2</text>
+<text x="0" y="9.45" font-size="27" fill="#243e34" font-weight="700">Nursery</text>
 </g>
 <g transform="translate(149 615) rotate(0)">
 <rect x="-91.5" y="-19.71" width="183" height="39.15" rx="6" fill="#fcfaf3" stroke="none" stroke-width="0"/>
-<text x="0" y="9.45" font-size="27" fill="#243e34" font-weight="700">Bedroom 3</text>
+<text x="0" y="9.45" font-size="27" fill="#243e34" font-weight="700">Twin room</text>
 </g>
 <g transform="translate(712 294) rotate(0)">
 <rect x="-109.5" y="-19.71" width="219" height="39.15" rx="6" fill="#fcfaf3" stroke="none" stroke-width="0"/>
