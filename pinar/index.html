@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f9f7f0"><meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer">
 <title>Pinar de los Franceses · Home, studio and court</title>
-<meta name="description" content="Explore the Pinar house and garden, compare kitchen layouts and plan a private padel court and golf simulator.">
+<meta name="description" content="Watch the Pinar walkthrough, shop the room designs, explore the plot and compare renovation costs.">
 <link rel="preload" href="/pago/fraunces.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" as="image" href="aerial.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23243e34'/%3E%3Cpath d='M6 22V12L16 5L26 12V24H6Z' fill='none' stroke='%23f8f6ef' stroke-width='2'/%3E%3C/svg%3E">
@@ -19,27 +19,62 @@
 @media(max-width:580px){.homesBar .homesWrap{justify-content:space-between;width:91vw}.homesBar .homesWrap>span{display:none}.homesBar a{font-size:12px;gap:5px}}
 .homebudget{display:grid;grid-template-columns:42% 1fr;border-radius:12px;background:var(--ink);color:var(--paper);overflow:hidden;margin:28px 0 42px}.homebudget img{object-fit:cover;height:100%;min-height:240px}.homebudget>div{align-self:center;padding:clamp(20px,3vw,38px)}.homebudget h2{margin:8px 0 14px}.homebudget small{color:#efd1a0}.homebudget p{max-width:620px;font-size:15px}.homebudget .flexcost{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}.homebudget a{font-size:14px;color:#ffe9c9;text-decoration:underline;text-underline-offset:3px}.homebudget a.pill{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none}.homebudget a:hover{color:#f6cb90}.homebudget a.pill:hover{color:var(--rust)}
 @media(max-width:740px){.homebudget{display:block}.homebudget img{aspect-ratio:2.6;min-height:110px}.homebudget .flexcost{gap:12px}.homebudget>div{padding:18px}}
-</style><script src="tour.js?v=3" defer></script></head>
+</style><link rel="stylesheet" href="rooms.css?v=1">
+<script src="furnishings.js?v=1" defer></script><script src="rooms.js?v=1" defer></script><script src="tour.js?v=4" defer></script></head>
 <body><nav class="homesBar" aria-label="Switch property"><div class="homesWrap"><span>Chiclana &nbsp; / &nbsp; House tours</span><a href="/pago/">Pago del Humo</a><a href="/pinar/" aria-current="page">Pinar de los Franceses</a></div></nav>
 <header class="wrap"><div class="monogram">M <span>×</span> C</div><h1>Pinar de los Franceses</h1>
 <div class="outs"><a target="_blank" rel="noopener noreferrer" href="https://www.idealista.com/inmueble/111647756/">Idealista ↗</a>
 <a href="Pinar-Guide.pdf?v=4" target="_blank" rel="noopener">PDF guide ↗</a>
 <button id="share">Copy link</button></div></header>
-<div id="tabline"><nav id="tabs" class="wrap" aria-label="Tour sections"><a href="#plot">Explore plot</a><a href="#rooms">Interiors</a><a href="#garden">Garden</a><a href="#plans">Plans</a><a href="#budget">Budget</a><a href="#visit">Visit</a></nav></div>
+<div id="tabline"><nav id="tabs" class="wrap" aria-label="Tour sections"><a href="#plot">Explore plot</a><a href="#walkthrough">Walkthrough</a><a href="#furniture">Furniture</a><a href="#rooms">Interiors</a><a href="#garden">Garden</a><a href="#plans">Plans</a><a href="#budget">Budget</a><a href="#visit">Visit</a></nav></div>
 <main class="wrap">
 <section id="plot" aria-label="Pinar interactive plot">
 <div class="toolbar"><div class="switch" id="modes"><button data-mode="aerial" aria-pressed="true">Padel + golf</button><button data-mode="retained" aria-pressed="false">Keep court</button></div>
 <div class="tools"><button id="pinsToggle" aria-pressed="true">Hide pins</button><button id="expand">Enlarge ⤢</button></div></div>
 <div id="siteview"><img id="aerial" width="2172" height="724" src="aerial.webp" alt="Long garden with a padel court, golf room, office, pool and house above the drive, and storage and orchard below"><div id="pins"></div></div>
 <div class="under"><small>Concept render &nbsp; · &nbsp; Choose a pin to explore</small><a href="#plans/plot-plan">Cadastral overlay →</a></div>
+<div class="quickways">
+<a href="#walkthrough"><span class="filmthumb"><img src="shop/walk-poster.webp" alt=""><i aria-hidden="true">▶︎</i></span><span><small>Film &nbsp; / &nbsp; 1 min 16 sec</small><strong>Walk through the house</strong></span><span class="go" aria-hidden="true">→</span></a>
+<a href="#furniture"><span class="filmthumb"><img src="fireplace.webp" alt=""></span><span><small>9 spaces &nbsp; / &nbsp; 98 items</small><strong>Shop the rooms</strong></span><span class="go" aria-hidden="true">→</span></a>
+</div>
 <article id="spot"><div class="shot"><button id="focusImage" aria-label="Open selected image"><img src="sports.webp" id="shot" alt="Proposed sports area and office"><span>⤢</span></button></div>
 <div class="copy"><div class="row"><small id="overline"></small><div class="cycles"><button id="prev" aria-label="Previous space">←</button><button id="next" aria-label="Next space">→</button></div></div><h2 id="area"></h2><p id="desc"></p><div id="related"></div><p id="measure"></p></div></article>
 <nav id="index" aria-label="All areas"></nav>
 </section>
-<section id="browse" hidden><div class="sectionheading"><small id="kicker"></small><h2 id="heading"></h2><p id="blurb"></p><a id="planDownload" hidden href="Pinar-Floor-Plans.pdf?v=3" target="_blank" rel="noopener" style="line-height:2.5;text-decoration:underline;text-underline-offset:4px">Open the four floor plan sheets · PDF ↗</a></div><div id="tiles"></div></section>
+<section id="walkthrough" hidden aria-labelledby="filmHeading">
+ <div class="filmHead"><div><small>Renovation film &nbsp; / &nbsp; Both floors</small><h2 id="filmHeading">A walk through Pinar</h2></div><a class="shopjump" href="#furniture">Shop the rooms →</a></div>
+ <div class="filmLayout">
+  <div class="playerCol">
+   <div class="playerBox">
+    <video id="filmPlayer" preload="none" playsinline controls width="960" height="540" poster="shop/walk-poster.webp" aria-label="A silent 3D walkthrough of the proposed renovation" aria-describedby="filmNote">
+     <source src="walkthrough.mp4" type="video/mp4">
+     <a href="walkthrough.mp4">Open video</a>
+    </video>
+   </div>
+   <div class="under"><small>01:16 &nbsp; · &nbsp; Silent 3D walkthrough</small><a href="walkthrough.mp4" download="Pinar-Walkthrough.mp4">Download MP4 ↓</a></div>
+   <div class="currentShot"><div><small>In the film</small><h3 id="nowRoom">The garden</h3></div><a id="nowJump" href="#furniture/porch">Shop the porch →</a></div>
+  </div>
+  <div class="chapters"><h3>Jump to a room</h3><div id="shotList" role="group" aria-label="Walkthrough chapters"></div></div>
+ </div>
+ <p class="filmNote" id="filmNote">The film shows the open kitchen, two flights of oak stairs and one upstairs bathroom. The layout is a design study based on the listing photos. Check dimensions on site. <a href="#plans/both-levels">View both floor plans →</a></p>
+</section>
+<section id="furniture" aria-labelledby="shopHeading" hidden>
+ <div class="filmHead"><div><small>Furniture &nbsp; / &nbsp; Pinar</small><h2 id="shopHeading">Shop the rooms</h2></div>
+ <div class="shopActions"><a id="savedLink" href="#furniture/saved">♡ Favourites (0)</a><button type="button" class="shopjump" id="sendPicks" hidden>Copy favourites link</button></div></div>
+ <div class="roomSelect"><label for="roomList">Browse</label><select id="roomList" aria-label="Choose a room"></select><div id="roomLinks" aria-label="Furniture by room"></div></div>
+ <div id="shopHero"></div>
+ <div class="shopStatus"><p id="shopSummary" role="status"></p><a href="renovation.html?v=2">Edit the budget →</a></div>
+ <div id="shopItems"></div>
+ <div id="nextRoom"></div>
+ <div class="shopFoot"><h3>Reviewing together</h3><p>Tap the heart to save a piece in this browser. Copy your favourites link to share a snapshot. Opening a shared list leaves the other person’s favourites intact. Send a new link after any changes.</p>
+ <p>These are the closest products selected for the renders. Photos come from the retailers and brands. Prices are estimates from 1 January 2027, before delivery and assembly. Check stock, finish and size with the shop. Your calculator edits stay separate.</p>
+ <p id="memoryAlert" hidden>Favourites are available for this visit only. Copy the link before leaving.</p></div>
+</section>
+
+<section id="browse" hidden><div class="sectionheading"><small id="kicker"></small><h2 id="heading"></h2><p id="blurb"></p><a id="planDownload" hidden href="Pinar-Floor-Plans.pdf?v=3" target="_blank" rel="noopener" style="line-height:2.5;text-decoration:underline;text-underline-offset:4px">Open the four floor plan sheets · PDF ↗</a><div id="browseShop" hidden class="crosslinks"><a href="#walkthrough">Watch the walkthrough →</a><a href="#furniture">Shop the furniture →</a></div></div><div id="tiles"></div></section>
 <section id="budget" hidden>
 <article class="homebudget" id="homebudget"><img src="combined.webp" alt="Opening the kitchen beside a two-flight staircase"><div><small>01 &nbsp; / &nbsp; House renovation</small><h2>€85,272 furnished</h2><p>The target includes the kitchen opening, oak stair, new kitchen and appliances, three bathroom refreshes, painting, tiles, €9,459.91 of indoor furnishings and a works reserve. Doing selected jobs yourself brings it to €80,379.</p>
-<div class="flexcost"><a class="pill" href="renovation.html?v=2">Edit the budget →</a><a href="Pinar-Guide.pdf?v=4#page=31" target="_blank" rel="noopener">View the price sheets ↗</a></div>
+<div class="flexcost"><a class="pill" href="renovation.html?v=2">Edit the budget →</a><a href="#furniture">Shop the rooms →</a><a href="Pinar-Guide.pdf?v=4#page=31" target="_blank" rel="noopener">View the price sheets ↗</a></div>
 <p style="font-size:13px;margin-top:14px;color:#ebeadf">Add the porch and braai, workshop, office or sport separately in the calculator. All figures need a survey and quotes.</p></div></article>
 <div class="sectionheading"><small>02 &nbsp; / &nbsp; Optional sports on the existing slab</small><h2>Padel and golf</h2><p>Choose a project and a cost level. All prices are allowances in euros, including estimated IVA, technical fees and contingency.</p></div>
 <div class="budgetGrid">
@@ -60,5 +95,8 @@
 <footer class="wrap"><p>Design concepts &nbsp; / &nbsp; January 2027<br>Confirm the boundaries, structure, drainage and planning permission before placing orders.</p><a download href="Pinar-Guide.pdf?v=4">Download guide · PDF ↓</a></footer>
 <dialog id="viewer" aria-label="Enlarged image"><div class="row"><span id="imageTitle"></span><div class="cycles"><button aria-label="Zoom out" id="minus">−</button><button id="plus" aria-label="Zoom in">+</button><button id="close" aria-label="Close viewer" autofocus>×</button></div></div>
 <div id="stage"><img id="large" src="aerial.webp" alt=""></div><div class="row"><button id="back" aria-label="Previous image">←</button><span id="count"></span><button id="forward" aria-label="Next image">→</button></div></dialog>
+<dialog id="detailBox" aria-labelledby="productTitle">
+<button class="detailclose" id="detailClose" autofocus aria-label="Close product details">×</button>
+<div id="detailBody"></div></dialog>
 <div id="toast" role="status"></div>
 <noscript><a href="Pinar-Guide.pdf?v=4">Open the illustrated Pinar guide</a></noscript></body></html>

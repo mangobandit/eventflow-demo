@@ -50,8 +50,8 @@ const areas=[
  ['golf',25,27,'Golf simulator','golf','The 5.6 × 7.2 m building faces the drive. Inside, allow 5 × 6.6 m and a 3.3 m clear swing zone. The €59,000 target includes the fitted simulator.','Test a full driver swing and confirm room foundations, planning, ventilation and screen protection.',[['Sports layout','plans/court-plan'],['Golf costs','budget/golf/2']]],
  ['office',36.5,30,'Garden office','office','Set the 76 m² studio between the sports area and the pool. Two offices share an eight-seat meeting room, WC and kitchenette.','Confirm office use, gate clearance and crane access. The office sits outside the sports budget.',[['Office plan','plans/office-plan'],['Plot overlay','plans/plot-plan']]],
  ['pool',54,29,'Pool and lawn','plot-plan','Protect the lawn between the pool and porch. The size of the visible pool differs from the recorded sports footprint.','Verify the footprint, permissions, exclusive use, plant and leaks before allowing for repairs.',[['Site plan','plans/plot-plan'],['Viewing notes','visit']]],
- ['house',79.5,26,'The main house','combined','Test the kitchen opening and a return stair together. The stair takes the breakfast nook, leaving a separate route to the back rooms. The two mapped floors total about 160 m² gross, including the porch side.','Check beams, headroom and the floor opening. Confirm both floors with a dimensioned survey.',[['Both floors','plans/both-levels'],['Downstairs','plans/downstairs'],['Upstairs','plans/upstairs'],['Interiors','rooms']]],
- ['pavilion',91.5,27,'Braai pavilion','braai','Keep outdoor dining at the far end of the drive, near the kitchen and orchard. Position the charcoal braai in an open space away from combustible materials.','Check the authorised use and all clearances before cooking here.',[['Garden','garden'],['Porch','garden/garden']]],
+ ['house',79.5,26,'The main house','combined','Test the kitchen opening and a return stair together. The stair takes the breakfast nook, leaving a separate route to the back rooms. The two mapped floors total about 160 m² gross, including the porch side.','Check beams, headroom and the floor opening. Confirm both floors with a dimensioned survey.',[['Both floors','plans/both-levels'],['Downstairs','plans/downstairs'],['Upstairs','plans/upstairs'],['Interiors','rooms'],['Walkthrough','walkthrough'],['Furniture','furniture']]],
+ ['pavilion',91.5,27,'Braai pavilion','braai','Keep outdoor dining at the far end of the drive, near the kitchen and orchard. Position the charcoal braai in an open space away from combustible materials.','Check the authorised use and all clearances before cooking here.',[['Garden','garden'],['Porch','garden/garden'],['Shop the pavilion','furniture/braai']]],
  ['store',40,70,'Workshop and storage','store','Two doors onto the loading area keep event stock away from sawdust. The existing store offers about 25 m² gross for each use.','Confirm dry floor area, roof condition, opening widths and location of the column and floor hatch.',[['Store plan','plans/store-plan'],['Workshop','garden/workshop']]],
  ['orchard',69,72,'Orchard and access','aerial','Leave the fruit trees across the drive from the house. Keep the vehicle route clear for deliveries and move golf practice indoors.','Check irrigation, drainage and turning space for a delivery vehicle.',[['Site overlay','plans/plot-plan'],['Garden','garden']]]
 ];
@@ -85,6 +85,7 @@ function browse(cat){
  const [k,h,p]=[gallery[cat].length+' views',...category[cat]];
  by('kicker').textContent=k;by('heading').textContent=h;by('blurb').textContent=p;by('tiles').className=cat;
  by('planDownload').hidden=cat!=='plans';
+ by('browseShop').hidden=cat==='plans';
  by('tiles').innerHTML=gallery[cat].map(([img,title,desc])=>'<a href="#'+cat+'/'+img+'" class="'+(['aerial','retained'].includes(img)?'widePhoto':img)+'"><img loading="lazy" src="'+img+'.webp" alt="'+title+'"><h3>'+title+'</h3><p>'+desc+'</p></a>').join('');
 }
 function zoom(step){
@@ -131,7 +132,7 @@ function budget(key,k){
 query('#scope button,#scenario button').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#budget/'+(b.dataset.scope||scope)+'/'+(b.dataset.case||level));budget(b.dataset.scope||scope,b.dataset.case||level)});
 by('sources').innerHTML=['Atlas Pádel','Factoría de Suelos','Euronix','IVA','Basic cabin','Insulated cabin','Tiny Sur','Tiny 40','ProTee VX','Screen and mat','Projector','PC','GSPro','Sensor height','Licence fee','ICIO','Foundations','Planning form'].map((name,i)=>'<a target="_blank" rel="noopener noreferrer" href="'+sources[i]+'">'+name+' ↗</a>').join('');
 async function copy(txt){try{await navigator.clipboard.writeText(txt);by('toast').textContent='Copied';clearTimeout(timer);timer=setTimeout(()=>by('toast').textContent='',1900)}catch{window.prompt('Copy this text',txt)}}
-by('share').onclick=()=>copy(location.href);by('es').onclick=()=>copy(by('spanish').textContent);
+by('share').onclick=()=>copy(window.pinarRooms?.link()||location.href);by('es').onclick=()=>copy(by('spanish').textContent);
 const key='pinar-111647756-visit-1';let saved=[];
 try{const data=JSON.parse(localStorage.getItem(key));if(Array.isArray(data))saved=data}catch{}
 const boxes=tasks.map((s,i)=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=saved.includes(i);label.append(input,s);by('tasks').append(label);return input});
@@ -144,18 +145,19 @@ by('tasks').onchange=()=>update(true);update(false);
 by('pending').onclick=()=>copy(tasks.filter((_,i)=>!boxes[i].checked).join('\n')||'All checks complete');
 function route(){
  const [tab,item,k]=location.hash.slice(1).split('/');
- const name=['plot','rooms','garden','plans','budget','visit'].includes(tab)?tab:'plot',change=active!==name;
+ const name=['plot','rooms','garden','plans','budget','visit','walkthrough','furniture'].includes(tab)?tab:'plot',change=active!==name;
  active=name;
  if(viewer.open&&!(category[name]&&item))viewer.close();
  query('#tabs a').forEach(a=>setCurrent(a,a.hash==='#'+active));
- for(const id of ['plot','browse','budget','visit'])by(id).hidden=id!==(category[name]?'browse':name);
+ for(const id of ['plot','browse','budget','visit','walkthrough','furniture'])by(id).hidden=id!==(category[name]?'browse':name);
+ if(window.pinarRooms)window.pinarRooms.route(name,item,k,change);
  if(name==='plot')plotView(item);
  if(name==='budget')budget(item,k);
  if(category[name]){
   if(change)browse(name);
   const i=gallery[name].findIndex(x=>x[0]===item);if(i>=0)openViewer(gallery[name],i);
  }
- if(change)window.scrollTo(0,0);
+ if(change||name==='walkthrough'||name==='furniture')window.scrollTo(0,0);
  if(name==='budget'&&item)by('costBox').scrollIntoView?.({block:'center'});
 }
 window.addEventListener('hashchange',route);route();
