@@ -13,8 +13,20 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23243e34'/%3E%3Cpath d='M6 22V12L16 5L26 12V24H6Z' fill='none' stroke='%23f8f6ef' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=4">
 <script defer src="guide.js?v=5"></script>
+<style>
+.homesBar{background:#203e34;color:#fff9ef;font:13px/1.26 Arial,sans-serif}
+.homesBar .homesWrap{display:flex;align-items:center;margin:auto;width:min(1200px,93vw);gap:clamp(12px,2.4vw,36px)}
+.homesBar .homesWrap>span{font-size:10px;font-weight:bold;letter-spacing:.18em;text-transform:uppercase;margin-right:auto;color:#e3ddca}
+.homesBar a{display:inline-flex;align-items:center;gap:8px;min-height:43px;color:inherit;text-underline-offset:4px;text-decoration:none}
+.homesBar a:hover{text-decoration:underline}
+.homesBar a[aria-current]{color:#fff2cf;font-weight:700}
+.homesBar a[aria-current]::before{content:'';height:7px;width:7px;border-radius:50%;background:#edb184}
+.homesBar a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:580px){.homesBar .homesWrap{justify-content:space-between;width:91vw}.homesBar .homesWrap>span{display:none}.homesBar a{font-size:12px;gap:5px}}
+</style>
 </head>
 <body>
+<nav class="homesBar" aria-label="Switch property"><div class="homesWrap"><span>Chiclana &nbsp; / &nbsp; House tours</span><a href="/pago/" aria-current="page">Pago del Humo</a><a href="/pinar/">Pinar de los Franceses</a></div></nav>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="fullscreen" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
