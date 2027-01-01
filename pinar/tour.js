@@ -16,8 +16,8 @@ const gallery={
  ['kitchen','From the galley','The ledge opens the view towards the table.'],
  ['bedroom','Main bedroom','Keep the patterned floor and add warm timber.'],
  ['nursery','Nursery','Test the cot against the inside wall of the twin room, clear of the window.'],
- ['bath','Shower room','A compact vanity and soft green tile around the shower.'],
- ['landing','Upper landing','The reading seat assumes the spiral stays.']
+ ['bath','Shower room','A compact vanity and soft green tile for the shower in photos 29 and 35. Its location is unconfirmed.'],
+ ['landing','Upper landing','The louvred wardrobe stays beside the bathroom. The reading seat assumes the spiral stays.']
  ],
  garden:[
  ['aerial','Full proposal','The gate is on the left. The house and pavilion are at the far end.'],
@@ -33,9 +33,9 @@ const gallery={
  ],
  plans:[
  ['both-levels','Proposed layout · both floors','One stair beside the side entrance, with a passage to the bedrooms on both floors.'],
- ['as-seen','Likely layout today','The spiral, breakfast room and four sleeping rooms are a reconstruction from photos. The fifth advertised bedroom is unconfirmed.'],
+ ['as-seen','Likely layout today','Photo 36 suggests a wardrobe beside the bath door. The fifth bedroom and the shower in photos 29 and 35 are unplaced.'],
  ['downstairs','Downstairs · proposed','Kitchen, dining room, lounge, porch and rear rooms. Check the west projection and the garage bay separately.'],
- ['upstairs','Upstairs · proposed','Main bedroom, nursery, landing and bathrooms. The separate shower is shown in one possible position.'],
+ ['upstairs','Upstairs · proposed','One family bathroom at the end of the hall. The louvred wardrobe faces the landing. Check its doors against the proposed stair guard.'],
  ['plot-plan','Site overlay','The coloured blocks are proposals over a 2025 aerial photograph.'],
  ['court-plan','Sports layout','A conservative 34 × 14 m fit test inside the old court.'],
  ['floors','Cadastral outlines','About 103 m² downstairs and 57 m² upstairs, measured externally.'],
@@ -58,7 +58,7 @@ const areas=[
 const keep=['court',18,30,'Keep the court','retained','Retain the multi-sport area and plan the office independently. This defers both sports projects. The cost of repairing the existing surface is separate.','Check the existing fence, cracks and surface drainage even if the court stays.',[['View conversion','plot/padel'],['Sports costs','budget']]];
 const cost={"padel":[["Court, turf, net and installation",18150,21780,26440],["Strip-out, patching and drainage",1000,1500,2500],["Survey, fees and municipal charges",1200,1700,2500],["Contingency",1650,2020,2560]],"golf":[["Insulated shell, delivery and erection",21500,26000,33000],["Power, cooling, lining and ventilation",7500,9000,12000],["Simulator equipment and fit-out",14000,15000,17000],["Design, fees and municipal charges",3000,4000,5000],["Contingency",4000,5000,7000]]};
 const sources={"0":"https://atlaspadel.com/comprar-pista-de-padel/","1":"https://factoriadesuelos.es/pavimentos-deportivos-padel/","2":"https://www.euronix.es/padel/pistas/","3":"https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html","4":"https://casetasdejardin24.es/producto/caseta-para-simulador-de-golf-5-27m2-70mm-6x4m/","5":"https://casetasdejardin24.es/producto/caseta-para-simulador-de-golf-5-totalmente-aislada-con-revestimiento-de-madera-termotratada-27-m2-6-x-4-5-m/","6":"https://tinysur.com/","7":"https://tinysur.com/tiny40/","8":"https://www.golfdesdecasa.com/producto/monitor-de-lanzamiento-golf-protee-vx/","9":"https://www.golfdesdecasa.com/producto/simulador-de-golf-pack-pantalla-y-alfombra/","10":"https://www.pccomponentes.com/proyector-benq-lh600st-fullhd-3000-lumenes-200-led-dlp-3d-educacion-corto-alcance","11":"https://www.pccomponentes.com/pc-gaming-neo-pc-intel-i5-14400f-rtx-5060-32gb-1tb-ssd","12":"https://gsprogolf.com/buy","13":"https://csc.protee-united.com/hc/en-us/articles/20287299380636-How-does-ceiling-height-affect-performance","14":"https://www.chiclana.es/fileadmin/user_upload/acuerdos/ORDENANZA_FISCAL_05_TASA_POR_LICENCIAS_URBANISTICAS_01.pdf","15":"https://www.chiclana.es/fileadmin/user_upload/acuerdos/ORDENANZA_FISCAL_24__REGULADORA_DEL_IMPUESTO_SOBRE_CONSTRUCCIONES_INSTALACIONES_Y_OBRAS.pdf","16":"https://www.sstdsports.com/es/blog/what-foundation-does-a-padel-court-need","17":"https://www.chiclana.es/fileadmin/user_upload/urbanismo/DECLARACION_RESPONSABLE_PARA_LA_EJECUCION_DE_OBRAS.pdf"};
-const tasks=['Check the 4,480 m² advertised plot against the 4,719 m² cadastral area and the registered boundary.','Request the nota simple, plans and licences for every building, the pool and the court.','Confirm exclusive use and any easements or shared maintenance.','Locate the fifth bedroom, third bathroom, laundry and garage. Measure every room on both floors.','Ask an engineer about the kitchen wall, stair opening, headroom and upper landing.','Measure inside the court fence at three points and locate overhead cables.','Test the slab for anchors, room foundations, drainage and wind loads.','Ask Urbanismo to assess the office, golf room and padel conversion together.','Test the pool and check the water supply, wastewater, electrics and fibre.','Check wall staining, standing water near the gate and road closures during storms.'];
+const tasks=['Check the 4,480 m² advertised plot against the 4,719 m² cadastral area and the registered boundary.','Request the nota simple, plans and licences for every building, the pool and the court.','Confirm exclusive use and any easements or shared maintenance.','Identify the fifth bedroom, shower in photos 29 and 35, laundry and garage. Check clearance from the wardrobe doors to the new stair guard.','Ask an engineer about the kitchen wall, stair opening, headroom and upper landing.','Measure inside the court fence at three points and locate overhead cables.','Test the slab for anchors, room foundations, drainage and wind loads.','Ask Urbanismo to assess the office, golf room and padel conversion together.','Test the pool and check the water supply, wastewater, electrics and fibre.','Check wall staining, standing water near the gate and road closures during storms.'];
 const money=v=>'€'+v.toLocaleString('en-GB');
 const titles={both:'Padel and golf',padel:'Padel',golf:'Golf room and simulator'};
 const viewer=by('viewer');
@@ -156,6 +156,7 @@ function route(){
   const i=gallery[name].findIndex(x=>x[0]===item);if(i>=0)openViewer(gallery[name],i);
  }
  if(change)window.scrollTo(0,0);
+ if(name==='budget'&&item)by('costBox').scrollIntoView?.({block:'center'});
 }
 window.addEventListener('hashchange',route);route();
 
