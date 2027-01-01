@@ -1,0 +1,146 @@
+.tabs{justify-content:space-between;gap:12px}
+.tabs button{gap:4px}
+.quickways,.jump,.buttons,.choiceRow,.shopTools,.params{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.quickways{margin:16px 0 6px;gap:17px}
+.quickways a,.work a{font-size:14px;text-decoration-thickness:1px;text-underline-offset:4px}
+.quickways a{font-weight:bold;color:var(--accent)}
+main.work{display:block;padding:36px 0}
+.work p{color:#4b5c51;line-height:1.55;max-width:76ch;text-wrap:pretty}
+.work .caps{color:var(--accent);margin-bottom:8px}
+.work h3,#houseGrid button span{font:400 clamp(27px,2.7vw,39px)/1.13 var(--heading);letter-spacing:-.03em;margin:8px 0 13px}
+.work h4{font-size:19px;line-height:1.25;margin:14px 0 8px;letter-spacing:-.015em}
+.work button,.work a,.work input{touch-action:manipulation}
+.work input{accent-color:var(--ink);border:1px solid #b7c1b6;border-radius:7px;padding:8px 9px;min-height:40px;font:inherit;color:var(--ink);background:#fff;max-width:100%}
+.work input[type=checkbox]{width:19px;height:19px;min-height:0;margin:0;padding:0;cursor:pointer;flex:none}
+.work input:focus-visible,.work summary:focus-visible{outline:2px solid #168e88;outline-offset:3px}
+.jump a,.jump button,.buttons button,.choiceRow button,.shopTools button{border:1px solid #99ae9f;min-height:41px;border-radius:30px;font:600 14px/1.26 Arial,sans-serif;display:inline-flex;align-items:center;text-align:center;padding:10px 15px;text-decoration:none}
+.jump a:first-child,.jump button:last-child,.choiceRow button[aria-pressed=true],.shopTools button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.jump,.buttons{margin-top:19px}
+.work .jump a:hover,.work .jump button:hover,.choiceRow button:hover,.shopTools button:hover{background:#355d4d;color:white}
+.work .heroCopy{display:flex;justify-content:space-between;align-items:center;gap:32px;margin-bottom:32px}
+.work .heroCopy .jump{justify-content:flex-end;align-self:flex-end;margin-bottom:3px}
+.work .heroCopy>div:first-child{max-width:760px}
+#houseGrid,.scopeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:26px 0 42px}
+#houseGrid button{display:block;width:100%;text-align:left}
+#houseGrid button span{display:block;font-size:clamp(21px,1.9vw,29px);margin:12px 0 6px}
+#houseGrid img,.scopeGrid img{width:100%;height:auto;display:block;border-radius:11px;outline:1px solid var(--line);aspect-ratio:116/173;object-fit:contain}
+#houseGrid img{cursor:zoom-in}
+#houseGrid a{display:inline-block;font-size:12px;text-transform:uppercase;letter-spacing:.09em;padding:4px 0;color:var(--accent)}
+.scopeGrid img{aspect-ratio:3/2;object-fit:cover}
+.scopeGrid p,.evidence p{font-size:15px}
+.work details{border-top:1px solid var(--line)}
+.work summary{cursor:pointer;font-size:18px;font-weight:600;list-style:none;padding:17px 0}
+.work summary::-webkit-details-marker{display:none}
+.work summary::before{content:'+';display:inline-block;width:25px;color:var(--accent);flex-shrink:0;font:400 23px/1 Arial}
+.work details[open]>summary:before{content:'−'}
+.work .evidence{background:#edece2;padding:3px clamp(15px,2.3vw,34px);border:0;border-radius:14px;margin:32px 0}
+.evidence>div{padding-bottom:22px;columns:2;column-gap:5%}
+.work .evidence p{margin-bottom:1em;break-inside:avoid}
+.work .planGridHead{margin-top:44px}
+.budgetGrid{display:grid;grid-template-columns:minmax(330px,.75fr) minmax(0,1.3fr);gap:clamp(30px,5vw,70px);align-items:start}
+.totalCard{position:sticky;top:15px;background:#1f4036;color:white;border-radius:18px;padding:clamp(21px,2.3vw,34px);font-variant-numeric:tabular-nums}
+.totalCard .caps{color:#e6c19a}
+.totalCard h3{font-size:clamp(42px,4.2vw,65px);margin-bottom:5px}
+.totalCard .range{color:#e3e5d7;font-size:15px;margin-bottom:24px}
+.totalCard .sumRow{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid #ffffff33;font-size:15px}
+.totalCard .combined{color:#f8d7aa;padding-top:13px;font-size:17px}
+.totalCard button{background:var(--paper);color:var(--ink);border:0;padding-inline:14px;font-size:13px}
+.totalCard .buttons button:last-child{box-shadow:inset 0 0 0 1px #ffffff77;color:white;background:transparent}
+.totalCard p{font-size:13px;color:#d4dfd5;margin-top:18px;line-height:1.45}
+.params{margin:22px 0 10px;justify-content:space-between;gap:15px}
+.params label,.phaseRow{display:flex;align-items:center;gap:10px;cursor:pointer}
+.params input[type=number]{width:73px}
+#diyExplain,.fine{font-size:14px}
+#phaseList h4{font:400 25px/1.1 var(--heading);margin:28px 0 13px}
+.phaseRow{border-top:1px solid var(--line);padding:11px 0;gap:13px;font-size:16px;line-height:1.24}
+.phaseRow b{font-size:15px;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phaseRow:has(:checked){color:var(--accent)}
+#lines{scroll-margin-top:15px}
+#breakdown{margin-top:24px}
+#breakdown summary{display:flex;align-items:center;line-height:1.2}
+#breakdown summary b{margin-left:auto;padding-left:9px;font-size:16px}
+#breakdown details[open]>summary{color:var(--accent)}
+.costLine{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(263px,1fr);gap:5%;border-top:1px solid var(--line);padding:18px 0}
+.costText h5{margin:0 0 6px;font-size:17px}
+.costText p{font-size:15px}
+.costText p.small,.costText a{font-size:13px;overflow-wrap:anywhere;margin-top:9px}
+.costNumbers{text-align:right}
+.costNumbers>div{display:grid;grid-template-columns:1fr 1.4fr;gap:11px}
+.costNumbers label{font-size:13px;font-weight:600;text-align:left}
+.costNumbers input{display:block;width:100%;margin-top:5px;font:400 16px Arial}
+.costNumbers .unitRate{font-size:14px;float:left;margin-top:9px}
+.costNumbers .lineRange{font-size:13px;clear:both}
+.costNumbers b{display:block;margin:7px 0 0;font-size:18px}
+#filterBar{padding:18px 0;border-block:1px solid var(--line)}
+.shopTools{margin:13px 0 0}
+.shopTools input{width:min(360px,100%);min-height:43px;border-radius:30px;padding:8px 16px}
+#shopNotes{display:flex;align-items:baseline;gap:12px 18px;font-size:15px;flex-wrap:wrap;margin:15px 0 0}
+#shopNotes span{font-size:14px;color:var(--sub)}
+.roomTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:5%;background:#ebeadd;border-radius:16px;overflow:hidden;margin:26px 0}
+.roomTop img{display:block;width:100%;aspect-ratio:1.7;object-fit:cover;height:100%}
+.roomTop>div{padding:28px 8% 28px 0}
+.productGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.productGrid article{background:#fff;display:flex;flex-direction:column;border:1px solid #deded4;position:relative;border-radius:14px;overflow:hidden}
+.shopImg{display:flex;justify-content:center;align-items:center;padding:22px 17px 3px;aspect-ratio:1.15;background:white;width:100%}
+.shopImg img{width:100%;height:100%;aspect-ratio:1.15;display:block;object-fit:contain}
+.heart{position:absolute;top:9px;right:9px;background:#fffcf4f2;border:1px solid #deddd0;font-size:23px;border-radius:50%;width:43px;height:43px;color:#7a8179}
+.heart[aria-pressed=true]{background:var(--accent);color:white;border-color:var(--accent)}
+.productCopy{padding:18px;flex:1;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.productCopy>span{font-size:12px;letter-spacing:.02em;color:var(--sub)}
+.productCopy h4{font-size:17px;line-height:1.25;margin:7px 0}
+.productCopy p{font-size:14px;line-height:1.45;margin-bottom:16px}
+.shopPrice{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}
+.productCopy a{font-weight:bold;color:var(--accent);padding-bottom:4px}
+.shopRoom{margin-bottom:44px}
+.empty{padding:24px 0}
+@media(max-width:1000px){
+ .tabs button span{display:none}
+ .work .heroCopy{display:block}.work .heroCopy .jump{justify-content:flex-start}
+ .productGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .budgetGrid{gap:24px}
+ .roomTop img{aspect-ratio:auto}
+ .evidence>div{columns:1}
+}
+@media(max-width:760px){
+ .tabs{gap:4px}.tabs button{font-size:13px;padding:0 2px}
+ .work h2{margin-top:10px}
+ main.work{padding:25px 0}
+ .work .heroCopy{margin-bottom:22px}
+ #houseGrid,.scopeGrid,.budgetGrid,.roomTop{grid-template-columns:1fr;gap:20px}
+ .roomTop{gap:0}.roomTop img{aspect-ratio:3/2;height:auto}.roomTop>div{padding:20px}
+ #houseGrid img{max-height:73vh}
+ #houseGrid button span{font-size:25px}
+ .totalCard{position:static}
+ #lines{scroll-margin-top:88px}
+ .costLine{grid-template-columns:1fr;gap:12px}
+ .productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .productCopy{padding:13px}
+ .productCopy h4{font-size:16px}.productCopy p{font-size:13px}
+ .productCopy a{font-size:14px}
+ .heart{width:38px;height:38px;font-size:21px}
+ .jump a,.jump button,.choiceRow button,.shopTools button{font-size:13px;padding:9px 13px}
+ .params label{font-size:15px}.phaseRow{font-size:15px;gap:9px}.phaseRow b{font-size:14px}
+}
+@media(max-width:495px){
+ .tabs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:0;column-gap:0;padding:0 0 2px}
+ .tabs button{grid-column:span 3;min-height:35px;font-size:14px;padding:0;line-height:1.12}
+ .tabs button:nth-child(n+5){grid-column:span 4}
+ .tabs button:nth-child(4) span{display:none}
+ .tabs button[aria-pressed=true]{color:white;background:var(--ink);border-radius:8px}
+ .tabs button[aria-pressed=true]::after{display:none}
+ .tour,.plot{scroll-margin-top:77px}
+ .quickways{gap:12px}.quickways a{font-size:13px}
+ #roomButtons{gap:6px}.shopTools input{width:100%}
+ .productGrid{gap:9px}.productCopy{padding:12px}
+ .shopImg{padding:22px 10px 6px}
+ .productCopy h4{font-size:15px}.productCopy p{line-height:1.38}
+ .work summary{font-size:16px}#breakdown summary b{font-size:14px}
+}
+@media(max-width:360px){.productGrid{grid-template-columns:1fr}.tabs button{font-size:13px}.params{gap:8px}.params label{gap:7px;font-size:14px}.totalCard{padding:17px}.totalCard .sumRow{font-size:14px}}
+
+.costIndex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));gap:7px;margin:6px 0 23px}
+.costIndex button{border:1px solid #bdc7ba;padding:12px 11px;text-align:left;justify-content:space-between;font-size:14px;border-radius:8px}
+.costIndex button:hover{background:#e5e8dc}
+.costHeading{display:flex;align-items:center;justify-content:space-between;background:#eaecdf;padding:10px 14px;gap:12px;border-radius:7px 7px 0 0;margin-top:8px}
+.costHeading h4{margin:0}.costHeading button{font-size:13px;font-weight:bold}
+.costHeading,#breakdown details{scroll-margin-top:85px}

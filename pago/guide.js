@@ -78,7 +78,7 @@ const notes = {
  'suite':'Warm timber, deep olive and linen carry the living room palette into the main bedroom. The plan keeps the shared bathroom close by.',
  'nursery':'Bedroom two, just across the hall from the main bedroom, becomes the nursery. The oak cot sits against the safari mural, with a rocking chair by the window and a changing chest beside the wardrobe.',
  'bath':'One family bathroom combines a walk-in shower, a wide vanity and concealed laundry. The green glazed tile repeats the kitchen finish.',
- 'house-move.svg':'The nursery is at the top left, opposite the main bedroom. The twin room stays beside it, with temporary desks in bedroom four. The 9.6 × 14.6 m outline includes the porch and is an estimate from photos.',
+ 'house-move.svg':'The nursery and main bedroom open off the far end of the hall. Bedroom four takes temporary desks. Compare all three versions under Plans. The assumed footprint includes the porch and needs measuring.',
  'coals':'The reference is the freestanding Boretti Carbone 2.0. Raise or lower the charcoal rack to change the distance to the food and use the vents to adjust the heat. The illustration shows the type of grill.',
  'terrace-v3.svg':'On a proposed 16 × 8 m terrace, leave a 1.25 m path from the porch towards the pool. The dashed outline allows 3 m from the grill to combustible materials. Keep that area open to the sky.',
  'pavilion':'Timber screens shade the garden glazing. A separate path connects the studio to the house so nobody needs to walk through the loading area on the way to a desk.',
@@ -93,7 +93,7 @@ const notes = {
 };
 const mobile = matchMedia('(max-width:760px)');
 const mainViews = [['master','Proposed drive'],['open','No side drive'],['proposed-v4.svg','Proposed access plan'],['unpaved-v4.svg','Plan without new drive'],['existing-v4.svg','Today · Existing features only']];
-const url = file => file==='house-move.svg' ? file+'?v=5' : file.includes('.') ? file : file+'.webp';
+const url = file => file==='house-move.svg' ? file+'?v=6' : file.includes('.') ? file : file+'.webp';
 let today=false,current=0, slide=0, route=true, plan=false, pins=true, viewingMap=false, zoom=1, initial=true;
 const viewer=$('viewer'),pan=$('pan'),large=$('large');
 const collections={
@@ -121,10 +121,10 @@ const collections={
   ]
  },
  plans:{
-  heading:'Plans & clearances',
-  intro:'The move-in plan puts the nursery opposite the main bedroom. Compare the proposed staggered studio and storage area with or without a side drive. All sizes and positions need checking.',
+  heading:'Plans & building works',
+  intro:'The single-storey house has four bedrooms, one family bathroom and a separate poolside WC and shower. The photos give us a working layout. All dimensions remain estimates until a measured survey.',
   items:[
-   ['existing-v4.svg','The plot today','gate'],['house-move.svg','Move-in floor plan','house'],['proposed-v4.svg','New driveway option','loading'],
+   ['existing-house.svg','01 · Existing house, inferred','house'],['house-move.svg','02 · Keep the arches','house'],['house-option.svg','03 · Optional wider opening','house'],['existing-v4.svg','The plot today','gate'],['proposed-v4.svg','New driveway option','loading'],
    ['studio-v2.svg','Three desks, WC & kitchenette','office'],['toolroom.svg','The tool workshop','workshop'],['decor.svg','Trolley aisle & shelving','container'],
    ['terrace-v3.svg','Charcoal & dining terrace','braai'],['unpaved-v4.svg','Work garden without drive','gate']
   ]
@@ -132,13 +132,15 @@ const collections={
 };
 const compareHints=['Look for the two arches, fireplace and kitchen peninsula.','Compare the covered prep area beside the porch.','Find the low pool wall, WC and shower.','Look at the planting between the lane and pool.','The garden studio is a proposal. Look for the planting behind the house.','Check the width of the far end of the plot.','The container would sit in the rear garden.','Check the rough ground behind the house.','Look for the white store beside the water tank.','Compare the fruit trees and cultivated ground.','Look for the ochre gate in the garden photos.','Follow the driveway along the pool side.'];
 const wider=[1,15,16], retained=[0,2,10,8,9,3,4,11,5,13,6,12,14];
-const modes=['explore',...Object.keys(collections),'visit'];
+const sections=['budget','furniture'];const modes=['explore',...Object.keys(collections),'visit',...sections];
 let mode='explore', galleryIndex=0;
 function switchMode(next){
  mode=modes.includes(next)?next:'explore';
  for(const key of modes)onOff($('tab-'+key),mode===key);
  const show=mode!=='explore';
- $('tourLayout').hidden=show;$('gallery').hidden=!show||mode==='visit';$('visit').hidden=mode!=='visit';
+ $('tourLayout').hidden=show;$('gallery').hidden=!Object.hasOwn(collections,mode);$('build').hidden=mode!=='plans';$('visit').hidden=mode!=='visit';
+ for(const s of sections)$(s).hidden=mode!==s;
+ if(sections.includes(mode)){document.title=(mode==='budget'?'Renovation budget':'Furniture list')+' · Pago del Humo';return}
  if(mode==='visit'){document.title='Viewing checklist · Pago del Humo';return}
  if(!show){document.title=areas[current].title+' · Pago del Humo';return}
  const list=collections[mode];
@@ -158,10 +160,11 @@ function switchMode(next){
    title.textContent=label;btn.append(img,title);btn.setAttribute('aria-label','Enlarge '+label.toLowerCase());
    btn.onclick=()=>{galleryIndex=index;openViewer(false)};
    more.textContent=zone.number+'  /  '+shortNames[areas.indexOf(zone)]+'  ↗';
-   more.href='#'+slug+(j>0?'~'+(j+1):'')+(file==='open'||file==='unpaved-v4.svg'?'~grass':file==='existing-v4.svg'?'~today':'');
+   more.href=(file==='house-option.svg'?'#house~2':'#'+slug)+(j>0?'~'+(j+1):'')+(file==='open'||file==='unpaved-v4.svg'?'~grass':file==='existing-v4.svg'?'~today':'');
    card.className=file.includes('.svg')?'drawing':(file==='master'||file==='open'?'tall':'');
    card.append(btn,more);return card;
  }));
+ if(mode==='plans') $('houseGrid').replaceChildren(...Array.from($('galleryGrid').children).slice(0,3));
 }
 for(const key of modes){
  $('tab-'+key).onclick=()=>{if(mode===key)return;switchMode(key);saveView();window.scrollTo(0,0)};
@@ -169,7 +172,7 @@ for(const key of modes){
 const visibleViews = ()=>mode!=='explore'?collections[mode].items:viewingMap ? mainViews : areas[current].views;
 function onOff(el,value){el.setAttribute('aria-pressed',String(value))}
 function saveView(){
- const hash=mode!=='explore'?mode:areas[current].slug+(slide?'~'+(slide+1):'')+(today?'~today':plan?'~plan':'')+(route||today?'':'~grass');
+ const hash=mode!=='explore'?mode+(window.pagoLink?.(mode)||''):areas[current].slug+(slide?'~'+(slide+1):'')+(today?'~today':plan?'~plan':'')+(route||today?'':'~grass');
  try{history.replaceState(null,'','#'+hash)}catch{}
 }
 function scrollToPart(id){
@@ -260,7 +263,7 @@ function restore(){
  if(viewer.open)viewer.close();
  if(parts[0]==='store')parts[0]='workshop';
  const prevMode=mode;
- if(Object.hasOwn(collections,parts[0])||parts[0]==='visit'){
+ if(Object.hasOwn(collections,parts[0])||parts[0]==='visit'||sections.includes(parts[0])){
   if(initial){drawPlot();select(0)}
   switchMode(parts[0]);if(!initial)window.scrollTo(0,0);return;
  }

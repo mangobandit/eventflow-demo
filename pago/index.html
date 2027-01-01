@@ -7,12 +7,15 @@
 <meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
 <meta name="referrer" content="no-referrer">
 <title>Pago del Humo · Home & garden studio</title>
-<meta name="description" content="Explore the house, nursery, braai terrace and garden studio through interior and exterior renders, a two-gate site plan and eight drawings.">
+<meta name="description" content="Explore the house, nursery, braai terrace and garden studio through interior and exterior renders, a two-gate site plan a renovation budget, plans and a room-by-room shopping list.">
 <link rel="preload" href="fraunces.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="master.webp" as="image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23243e34'/%3E%3Cpath d='M6 22V12L16 5L26 12V24H6Z' fill='none' stroke='%23f8f6ef' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css?v=4">
-<script defer src="guide.js?v=5"></script>
+<link rel="stylesheet" href="project.css?v=6">
+<script defer src="guide.js?v=6"></script>
+<script defer src="costs.js?v=6"></script>
+<script defer src="project.js?v=6"></script>
 <style>
 .homesBar{background:#203e34;color:#fff9ef;font:13px/1.26 Arial,sans-serif}
 .homesBar .homesWrap{display:flex;align-items:center;margin:auto;width:min(1200px,93vw);gap:clamp(12px,2.4vw,36px)}
@@ -42,10 +45,12 @@
 <button class="copy" id="share" type="button" aria-label="Copy a link to this view"><svg><use href="#copy"/></svg><span>Copy link</span></button>
 </div>
 <nav class="frame tabs" aria-label="Explore the project">
-<button id="tab-explore" aria-pressed="true">Explore plot</button>
+<button id="tab-explore" aria-pressed="true">Plot</button>
 <button id="tab-interiors" aria-pressed="false">Interiors</button>
 <button id="tab-exteriors" aria-pressed="false">Exteriors</button>
-<button id="tab-plans" aria-pressed="false">Plans</button>
+<button id="tab-plans" aria-pressed="false">Plans<span> &amp; works</span></button>
+<button id="tab-budget" aria-pressed="false">Budget</button>
+<button id="tab-furniture" aria-pressed="false">Furniture</button>
 <button id="tab-visit" aria-pressed="false">Visit<span> checklist</span></button>
 </nav></header>
 <main class="frame" id="tourLayout">
@@ -77,6 +82,7 @@
  <div id="phase" role="group" aria-label="Choose a design" hidden><button id="retained">Keep both arches</button><button id="remodel">Wider opening</button><button id="layout">Floor plan</button><button id="seeNursery" hidden>View nursery</button></div>
  <div id="views" aria-label="Select an image" role="group"></div>
  <p id="description" aria-live="polite"></p>
+ <div class="quickways"><a href="#plans">Plans &amp; works ↗</a><a href="#budget">Estimate ↗</a><a href="#furniture">Furniture ↗</a></div>
  <p id="cross"><a href="https://www.idealista.com/pro/buganvillainmobiliariachiclana/inmueble/111321265/" target="_blank" rel="noopener noreferrer">Compare on Idealista ↗</a> <span id="whatToFind"></span></p>
  <aside id="check"><span class="caps">Check on site</span><p id="checkText"></p><a id="safety" href="https://support.boretti.com/hc/en-gb/articles/45507144496145-CARBONE-2-0-Safety-guidelines" target="_blank" rel="noopener noreferrer" hidden>Boretti safety guide ↗</a></aside>
  <div class="indexline"><h3 class="caps">All twelve spaces</h3><span>Choose an area</span></div>
@@ -89,7 +95,60 @@
  <h2 id="galleryTitle"></h2>
  <p id="galleryIntro"></p>
  </div>
- <div id="galleryGrid"></div>
+ <section class="work" id="build" hidden aria-label="Building alterations">
+ <div id="houseGrid"></div>
+ <div class="buildText">
+  <p class="caps">01 &nbsp; / &nbsp; House alterations</p>
+  <h3>Keep the arches first</h3>
+  <p>The existing peninsula already faces the dining room. Keep the route into the kitchen on its left, the sink under the window and the fireplace on the outside wall. Try the 115 cm round table closed before deciding whether a bigger opening is worth the work.</p>
+  <div class="jump"><a href="#budget">Compare budgets</a><a href="#furniture">Shop the rooms</a><a href="Pago-Renovation.pdf" target="_blank" rel="noopener">Plans &amp; costs PDF ↗</a></div>
+ </div>
+ <div class="scopeGrid">
+  <article><img src="living.webp" loading="lazy" alt="Proposed lounge with the original twin arches"><h4>Keep &amp; repair</h4><p>Restore the dry floors, patch the hearth and both arch profiles, refresh the four fitted wardrobes and paint inside and out. Check the wiring, chimney, well and drainage first.</p></article>
+  <article><img src="kitchen.webp" loading="lazy" alt="Kitchen proposal with oak and pale worktop"><h4>Refit in place</h4><p>Replace the cabinets, worktops, splashback and appliances on the existing kitchen runs. Refit the single indoor bathroom with a shower, vanity and laundry. Keep the separate poolside WC and shower outside.</p></article>
+  <article><img src="dining.webp" loading="lazy" alt="Optional single opening between kitchen and dining"><h4>Optional opening</h4><p>Test a single span of about 3.3 m. Allow €7,000 extra before reserve. An engineer needs to check support, services and temporary works. Confirm permissions and get a fixed price before removing anything.</p></article>
+ </div>
+ <details open class="evidence"><summary>How the photos change the plan</summary><div>
+  <p><b>What the photos show</b> &nbsp; Enter from the porch, pass the living room arch on the right, and follow the hall to two offset bedroom doors. The bathroom opens off the right-hand return. The room with three beds becomes the nursery. The order of the other two rooms on the left still needs checking.</p>
+  <p><b>Where the figures differ</b> &nbsp; The agent gives 175 m² built and 136 m² usable. The assumed 9.6 × 14.6 m rectangle is only 140 m² including walls and porch. The sketch gives about 112 m² of internal rooms and circulation, plus 13 m² of porch. Ask for the area schedule for the house, porch and rear store. The drawings leave that 24 m² gap unresolved.</p>
+  <p><b>What to measure</b> &nbsp; Take both outside lengths and diagonals, clear room sizes, wall thicknesses, entry recess and the position of each opening. Trace the glazed kitchen door and the outside service door. Check the height of both arches, drains and swing of every door. The dotted lines show possible door swings and openings. W marks the washer.</p>
+  <p><b>How to read the furniture</b> &nbsp; Bedroom four takes two desks and a third trial position. Move them out before installing the daybed. The dashed red line in that room marks the pull-out. The daybed works independently of the kitchen alteration. Check the main bed against the window sill. Use outdoor-rated pieces wherever the porch stays open to the weather.</p>
+  <div class="jump"><a href="https://buganvillainmobiliaria.com/inmuebles-en-chiclana/amplio-chalet-en-pago-del-humo-28917823/" target="_blank" rel="noopener noreferrer">Agent’s particulars ↗</a><a href="https://www.vivados.es/piso/venta-casa/cadiz/chiclana-de-la-frontera/chalet-en-pelagatos-pago-del-humo-pago-garrones-pinar-de-los-franceses-chiclana-de-la-frontera-67362ba3abe6f60ffa3c7a62.html" target="_blank" rel="noopener noreferrer">Compare the photos ↗</a><a href="#visit">Viewing checklist</a></div>
+ </div></details>
+ <h3 class="planGridHead">Garden &amp; access drawings</h3><p>The garden studio, workshop, décor store and paving are separate projects.</p>
+</section>
+<div id="galleryGrid"></div>
+</main>
+<main id="budget" class="frame work" hidden>
+ <div class="heroCopy"><div><p class="caps">02 &nbsp; / &nbsp; Costs in Spain &nbsp; · &nbsp; 1 January 2027</p><h2>Renovation budget</h2><p>The starting figure covers the house, indoor furnishings and delivery. Keep both arches, renew the kitchen and family bathroom, and restore the existing floors. Add the garden projects one by one below.</p></div>
+ <div class="jump"><a href="Pago-Budget.xlsx" download>Excel budget ↓</a><a href="Pago-Renovation.pdf" target="_blank" rel="noopener">Plans &amp; costs PDF ↗</a></div></div>
+ <div class="budgetGrid">
+  <aside class="totalCard"><div aria-live="polite" id="summary"></div>
+  <div class="buttons"><button id="review">Review costs</button><button id="shareEstimate">Copy estimate link</button></div>
+  <p>Links share selections, quantities and rates. Edits stay on this browser. The Excel and PDF downloads use the original figures.</p></aside>
+  <section class="toggles"><div class="choiceRow" id="packages">
+   <button data-pkg="base">House &amp; furniture</button><button data-pkg="move">With access &amp; storage</button><button data-pkg="all">All works &amp; options</button>
+  </div>
+  <div class="params"><label><input id="ownWork" type="checkbox">DIY where priced</label><label>Reserve <input type="number" step="1" min="0" max="100" value="15" id="reserve"> %</label></div>
+  <p id="diyExplain"></p><div id="phaseList"></div>
+  <div class="jump"><button id="resetCosts">Reset costs</button><button id="csvCosts">Export selection ↓</button></div>
+  </section>
+ </div>
+ <details class="evidence"><summary>Assumptions, exclusions &amp; how to use a quote</summary><div>
+  <p>All rates are gross euros with IVA where applicable. Trade work includes labour unless the row says otherwise. The range reflects different specifications and site conditions. Edit quantities as you confirm measurements. The reserve applies to every selected line, including purchases and any separate studio spend.</p>
+  <p>Allow 104 m² of dry floors, 8 m² of bathroom floor and 14 m² for the porch until the house is measured. The full terrace assumes 128 m² with a 21.5 m² pergola. Confirm how much existing paving can stay. The 8 × 5 m studio assumes 25 m of services, a prepared base and an approved connection. Confirm vehicle access before committing to the container or studio.</p>
+  <p>Sources provide retail examples and estimates of typical work. The rates include provisional sums and are not contractor quotations. Confirm stock, delivery, labour, IVA, measured quantities and local charges in writing. Enter the full gross amount for the quantity shown to replace a row’s range. If a quote includes several items, enter it once and set the other covered rows to zero.</p>
+  <p>Retiling and the wider opening are supplements to the standard work. The house schedule assumes four existing fitted wardrobes. Delivery and installation allowances are separate from product prices. The optional temporary desks reuse chairs and screens. Office furniture belongs to the studio.</p>
+  <p>Excluded costs include the property purchase, transaction costs, financing, legalisation, moving, accommodation, major roof or damp repairs, complete rewiring or drainage replacement, mains connections, pool reconstruction, computers and workshop machinery. Obtain permission and specialist advice where required.</p>
+ </div></details>
+ <section id="lines"><h3>Itemised estimate</h3><p>Edit quantities or enter a gross quote per line. Switch on a project above to include it here. A rate with a source opens the reference used to price it.</p><div id="breakdown"></div></section>
+</main>
+<main id="furniture" class="frame work" hidden>
+ <div class="heroCopy"><div><p class="caps">03 &nbsp; / &nbsp; Room by room &nbsp; · &nbsp; Spain</p><h2>Furniture &amp; finishing touches</h2><p>Compare the renders with real products. Save a shortlist here, then copy its link to open it on another phone. Hearts are for reviewing ideas together. Use the budget to change quantities or remove items.</p></div><div class="jump"><a href="#budget">Edit the budget</a><a href="Pago-Budget.xlsx" download>Excel list ↓</a></div></div>
+ <div id="filterBar"><div class="choiceRow" id="roomButtons"></div><div class="shopTools">
+  <input type="search" id="findShop" placeholder="Search products or brands" aria-label="Search products or brands"><button type="button" aria-pressed="false" id="likes">Saved</button><button id="sharePicks">Copy shortlist link</button></div></div>
+ <div id="shopNotes"></div><div id="goods"></div>
+ <p class="fine">Prices are Spanish retail references for the stated variant, including applicable IVA, before delivery and assembly. Recheck stock, discounts, colour and size at checkout. The catalogue shows the original quantities. Worktop, appliances, fitted joinery, workshop fittings and garden studio equipment are in the <a href="#budget">itemised budget</a>.</p>
 </main>
 <main id="visit" class="frame" hidden>
  <div class="visitIntro">
@@ -136,7 +195,7 @@
 
 ¿Hay analítica reciente del agua del pozo y documentación de su autorización? ¿Cómo se gestionan las aguas residuales? ¿Está la parcela incluida en el proyecto de agua y saneamiento? ¿Hay cuotas, servidumbres o gastos pendientes? ¿Podéis confirmar los honorarios del comprador con IVA?
 
-¿Podríamos hacer una segunda visita con un técnico para medir la casa, comprobar los suministros y revisar el acceso lateral? Gracias.</p>
+¿Tenéis un plano acotado y el desglose de los 175 m² construidos y 136 m² útiles entre vivienda, porche y trastero? ¿Podríamos hacer una segunda visita con un técnico para medir la casa, comprobar los suministros y revisar el acceso lateral? Gracias.</p>
  <button id="copySpanish">Copy message</button>
  </section>
  <section>
@@ -158,5 +217,5 @@
  <div id="bottom"><button id="prevLarge" aria-label="Previous"><svg class="left"><use href="#arrow"/></svg></button><span id="caption"></span><button id="nextLarge" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>
 </dialog>
 <div id="message" role="status"></div>
-<noscript>Open <a href="proposed-v4.svg">the site plan</a> or enable JavaScript to select a space.</noscript>
+<noscript><a href="Pago-Renovation.pdf">Plans &amp; costs PDF</a> · <a href="Pago-Budget.xlsx">Excel budget</a> · Open <a href="proposed-v4.svg">the site plan</a> or enable JavaScript to select a space.</noscript>
 </body></html>
