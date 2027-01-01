@@ -156,6 +156,7 @@ function route(){
   const i=gallery[name].findIndex(x=>x[0]===item);if(i>=0)openViewer(gallery[name],i);
  }
  if(change)window.scrollTo(0,0);
+ if(name==='budget'&&item)by('costBox').scrollIntoView?.({block:'center'});
 }
 window.addEventListener('hashchange',route);route();
 

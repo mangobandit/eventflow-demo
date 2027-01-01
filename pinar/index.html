@@ -17,11 +17,13 @@
 .homesBar a[aria-current]::before{content:'';height:7px;width:7px;border-radius:50%;background:#edb184}
 .homesBar a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
 @media(max-width:580px){.homesBar .homesWrap{justify-content:space-between;width:91vw}.homesBar .homesWrap>span{display:none}.homesBar a{font-size:12px;gap:5px}}
-</style><script src="tour.js?v=2" defer></script></head>
+.homebudget{display:grid;grid-template-columns:42% 1fr;border-radius:12px;background:var(--ink);color:var(--paper);overflow:hidden;margin:28px 0 42px}.homebudget img{object-fit:cover;height:100%;min-height:240px}.homebudget>div{align-self:center;padding:clamp(20px,3vw,38px)}.homebudget h2{margin:8px 0 14px}.homebudget small{color:#efd1a0}.homebudget p{max-width:620px;font-size:15px}.homebudget .flexcost{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}.homebudget a{font-size:14px;color:#ffe9c9;text-decoration:underline;text-underline-offset:3px}.homebudget a.pill{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none}.homebudget a:hover{color:#f6cb90}.homebudget a.pill:hover{color:var(--rust)}
+@media(max-width:740px){.homebudget{display:block}.homebudget img{aspect-ratio:2.6;min-height:110px}.homebudget .flexcost{gap:12px}.homebudget>div{padding:18px}}
+</style><script src="tour.js?v=3" defer></script></head>
 <body><nav class="homesBar" aria-label="Switch property"><div class="homesWrap"><span>Chiclana &nbsp; / &nbsp; House tours</span><a href="/pago/">Pago del Humo</a><a href="/pinar/" aria-current="page">Pinar de los Franceses</a></div></nav>
 <header class="wrap"><div class="monogram">M <span>×</span> C</div><h1>Pinar de los Franceses</h1>
 <div class="outs"><a target="_blank" rel="noopener noreferrer" href="https://www.idealista.com/inmueble/111647756/">Idealista ↗</a>
-<a href="Pinar-Guide.pdf?v=2" target="_blank" rel="noopener">PDF guide ↗</a>
+<a href="Pinar-Guide.pdf?v=3" target="_blank" rel="noopener">PDF guide ↗</a>
 <button id="share">Copy link</button></div></header>
 <div id="tabline"><nav id="tabs" class="wrap" aria-label="Tour sections"><a href="#plot">Explore plot</a><a href="#rooms">Interiors</a><a href="#garden">Garden</a><a href="#plans">Plans</a><a href="#budget">Budget</a><a href="#visit">Visit</a></nav></div>
 <main class="wrap">
@@ -36,7 +38,10 @@
 </section>
 <section id="browse" hidden><div class="sectionheading"><small id="kicker"></small><h2 id="heading"></h2><p id="blurb"></p><a id="planDownload" hidden href="Pinar-Floor-Plans.pdf" target="_blank" rel="noopener" style="line-height:2.5;text-decoration:underline;text-underline-offset:4px">Open the four floor plan sheets · PDF ↗</a></div><div id="tiles"></div></section>
 <section id="budget" hidden>
-<div class="sectionheading"><small>Private sports &nbsp; / &nbsp; slab reused</small><h2>Padel and golf</h2><p>Choose a project and a cost level. All prices are allowances in euros, including estimated IVA, technical fees and contingency.</p></div>
+<article class="homebudget" id="homebudget"><img src="combined.webp" alt="Opening the kitchen beside a two-flight staircase"><div><small>01 &nbsp; / &nbsp; House renovation</small><h2>€82,748 furnished</h2><p>The target includes the kitchen opening, oak stair, new kitchen and appliances, three bathroom refreshes, painting, tiles, furnishings and a works reserve. Doing selected jobs yourself brings it to €77,856.</p>
+<div class="flexcost"><a class="pill" href="renovation.html">Edit the budget →</a><a href="Pinar-Guide.pdf?v=3#page=31" target="_blank" rel="noopener">View the price sheets ↗</a></div>
+<p style="font-size:13px;margin-top:14px;color:#ebeadf">Add the porch and braai, workshop, office or sport separately in the calculator. All figures need a survey and quotes.</p></div></article>
+<div class="sectionheading"><small>02 &nbsp; / &nbsp; Optional sports on the existing slab</small><h2>Padel and golf</h2><p>Choose a project and a cost level. All prices are allowances in euros, including estimated IVA, technical fees and contingency.</p></div>
 <div class="budgetGrid">
 <div id="costBox"><img id="budgetImage" src="sports.webp" alt="Concept showing the separate golf room and padel enclosure" width="1774" height="887"><div><small id="scopeLabel"></small><output id="sum" aria-live="polite"></output><p id="range"></p></div><a href="#plans/court-plan">See the 34 × 14 m layout →</a></div>
 <div><div class="switch wide" id="scope" role="group" aria-label="Project scope"><button data-scope="both">Both</button><button data-scope="padel">Padel only</button><button data-scope="golf">Golf only</button></div>
@@ -47,13 +52,13 @@
 <article><h3>Separate costs</h3><p>The 76 m² office, renovations, terrace, independent lighting supply, utility upgrades and upkeep sit outside these figures. Optional GSPro courses cost US$250 per year plus applicable tax.</p></article></div>
 <details><summary>Equipment, price references and quote checklist</summary><p>The installed target includes a ProTee VX ceiling monitor, impact screen, hitting mat, short-throw projector, PC, padding, mounting and calibration. The four main retail items total €12,463.58.</p>
 <p>The room is a custom 5.6 × 7.2 m shell. The smaller cabins below are price comparisons. Ask for steel and glass specifications, wind design, transport, crane hire, removal, local fees, commissioning and IVA in writing.</p>
-<div id="sources"></div><a href="Pinar-Guide.pdf?v=2#page=3" target="_blank" rel="noopener">Open the cost tables and source links ↗</a></details></section>
+<div id="sources"></div><a href="Pinar-Guide.pdf?v=3#page=3" target="_blank" rel="noopener">Open the cost tables and source links ↗</a></details></section>
 <section id="visit" hidden><div class="sectionheading"><small>Caseon 20306 &nbsp; / &nbsp; Second visit</small><h2>Before committing</h2><p>Use the site visit to confirm the plans, services and legal status of the buildings. Checks stay on this device.</p></div>
 <div class="budgetGrid"><div><h3 id="progress"></h3><progress max="10" value="0" aria-label="Visit checks completed"></progress><p id="saveStatus"></p><button id="pending" class="pill">Copy outstanding checks</button><div class="notice"><h3>Check drainage at the gate</h3><p>The mapped river and coastal flood zones checked did not overlap the assumed plot. Local rainfall can still collect at the entrance. Ask neighbours about the CA-3205 during storms.</p></div></div><div id="tasks"></div></div>
 <details open><summary>Message for the agent</summary><p id="spanish" lang="es">Hola, nos interesa la vivienda de Pinar de los Franceses, referencia 20306. ¿Nos podéis enviar la nota simple actualizada, los planos acotados de las dos plantas y la documentación urbanística de la vivienda, la piscina, la pista y las construcciones auxiliares? ¿Son de uso exclusivo? Nos gustaría comprobar las medidas de la pista y el estado de la solera con un técnico, así como la estructura del forjado junto a la cocina y la escalera. ¿Podemos concertar una segunda visita? Gracias.</p><button id="es" class="pill">Copy Spanish message</button></details>
 </section></main>
-<footer class="wrap"><p>Design concepts &nbsp; / &nbsp; January 2027<br>Confirm the boundaries, structure, drainage and planning permission before placing orders.</p><a download href="Pinar-Guide.pdf?v=2">Download guide · PDF ↓</a></footer>
+<footer class="wrap"><p>Design concepts &nbsp; / &nbsp; January 2027<br>Confirm the boundaries, structure, drainage and planning permission before placing orders.</p><a download href="Pinar-Guide.pdf?v=3">Download guide · PDF ↓</a></footer>
 <dialog id="viewer" aria-label="Enlarged image"><div class="row"><span id="imageTitle"></span><div class="cycles"><button aria-label="Zoom out" id="minus">−</button><button id="plus" aria-label="Zoom in">+</button><button id="close" aria-label="Close viewer" autofocus>×</button></div></div>
 <div id="stage"><img id="large" src="aerial.webp" alt=""></div><div class="row"><button id="back" aria-label="Previous image">←</button><span id="count"></span><button id="forward" aria-label="Next image">→</button></div></dialog>
 <div id="toast" role="status"></div>
-<noscript><a href="Pinar-Guide.pdf?v=2">Open the illustrated Pinar guide</a></noscript></body></html>
+<noscript><a href="Pinar-Guide.pdf?v=3">Open the illustrated Pinar guide</a></noscript></body></html>
