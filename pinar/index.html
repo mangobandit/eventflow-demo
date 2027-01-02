@@ -16,12 +16,12 @@
 .homesBar a[aria-current]{color:#fff2cf;font-weight:700}
 .homesBar a[aria-current]::before{content:'';height:7px;width:7px;border-radius:50%;background:#edb184}
 .homesBar a:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-@media(max-width:580px){.homesBar .homesWrap{justify-content:space-between;width:91vw}.homesBar .homesWrap>span{display:none}.homesBar a{font-size:12px;gap:5px}}
+@media(max-width:580px){.homesBar .homesWrap{justify-content:space-between;width:94vw;gap:4px;flex-wrap:wrap}.homesBar .homesWrap>span{display:none}.homesBar a{font-size:12px;gap:5px}}
 .homebudget{display:grid;grid-template-columns:42% 1fr;border-radius:12px;background:var(--ink);color:var(--paper);overflow:hidden;margin:28px 0 42px}.homebudget img{object-fit:cover;height:100%;min-height:240px}.homebudget>div{align-self:center;padding:clamp(20px,3vw,38px)}.homebudget h2{margin:8px 0 14px}.homebudget small{color:#efd1a0}.homebudget p{max-width:620px;font-size:15px}.homebudget .flexcost{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:18px}.homebudget a{font-size:14px;color:#ffe9c9;text-decoration:underline;text-underline-offset:3px}.homebudget a.pill{display:inline-block;background:var(--paper);color:var(--ink);text-decoration:none}.homebudget a:hover{color:#f6cb90}.homebudget a.pill:hover{color:var(--rust)}
 @media(max-width:740px){.homebudget{display:block}.homebudget img{aspect-ratio:2.6;min-height:110px}.homebudget .flexcost{gap:12px}.homebudget>div{padding:18px}}
 </style><link rel="stylesheet" href="rooms.css?v=1">
 <script src="furnishings.js?v=1" defer></script><script src="rooms.js?v=1" defer></script><script src="tour.js?v=4" defer></script></head>
-<body><nav class="homesBar" aria-label="Switch property"><div class="homesWrap"><span>Chiclana &nbsp; / &nbsp; House tours</span><a href="/pago/">Pago del Humo</a><a href="/pinar/" aria-current="page">Pinar de los Franceses</a></div></nav>
+<body><nav class="homesBar" aria-label="Switch property"><div class="homesWrap"><span>Chiclana &nbsp; / &nbsp; House tours</span><a href="/compare/">Compare</a><a href="/pago/">Pago</a><a href="/pinar/" aria-current="page">Pinar</a><a href="/campano/">Campano</a><a href="/pinar/studio/">3D model</a></div></nav>
 <header class="wrap"><div class="monogram">M <span>×</span> C</div><h1>Pinar de los Franceses</h1>
 <div class="outs"><a target="_blank" rel="noopener noreferrer" href="https://www.idealista.com/inmueble/111647756/">Idealista ↗</a>
 <a href="Pinar-Guide.pdf?v=4" target="_blank" rel="noopener">PDF guide ↗</a>
@@ -100,3 +100,4 @@
 <div id="detailBody"></div></dialog>
 <div id="toast" role="status"></div>
 <noscript><a href="Pinar-Guide.pdf?v=4">Open the illustrated Pinar guide</a></noscript></body></html>
+

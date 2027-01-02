@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Campano · Property Design Studio</title>
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="/compare/style.css"></head><body data-home="campano"><div class="guidebar"><div><a href="/compare/">Compare homes</a><a href="/pago/studio/">Pago</a><a href="/pinar/studio/">Pinar</a><a aria-current="page" href="/campano/">Campano</a></div></div>
+<header><div class="brand"><svg viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 36V18L19 4l16 14v18H3Zm8 0V22l12-10 15 13M19 36V25h8v11"/></svg>Campano</div>
+<nav aria-label="Workspace"><button data-tab="model" aria-pressed="true">Model</button><button data-tab="renders">Renders</button><button data-tab="brief">Brief</button><button data-tab="cost">Costs</button></nav>
+<div class="meta">CHICLANA &nbsp; / &nbsp; CÁDIZ</div></header>
+<main id="model">
+<aside>
+<div class="intro"><small>CAMINO DE LA CEPA</small><h1 id="label">Pool garden</h1><p id="desc"></p></div>
+<div class="control"><strong>Design</strong><div class="seg" id="design"><button>Existing</button><button>Proposed</button></div></div>
+<div class="control" id="evidence"><strong>Pool position <span id="gap"></span></strong><div class="seg" id="pool"><button>Aerial photo</button><button>Catastro</button></div><p class="hint">The sources differ by about 7 m. The gap assumes a fixed house position.</p></div>
+<div class="control" id="office"><strong>Office footprint <span id="area"></span></strong><div id="size" class="seg"><button>Compact</button><button>Full size</button></div><p id="foot" class="hint"></p></div>
+<div class="control"><strong>Sun study <span id="hour"></span></strong><div class="seg" id="season"><button>June</button><button>March</button><button>Dec</button></div><div class="time"><span>09</span><input id="time" type="range" min="9" max="16" step=".25" value="15.5" aria-label="Solar time"><span>16</span></div></div>
+<div class="control" id="roofcolor"><strong>Roof finish</strong><div id="materials"><button style="--tile:#b46646">Clay</button><button style="--tile:#ccab83">Sand</button><button style="--tile:#4b5051">Slate</button></div></div>
+<p class="notice">Concept only. Building heights, trees and room layouts are illustrative. See the brief for survey checks.</p>
+</aside>
+<section class="stage">
+<div class="scene"><canvas tabindex="0" aria-label="3D concept. Drag to turn, pinch to zoom, or use arrow and plus and minus keys."></canvas>
+<svg id="ruled" hidden><line id="cord" stroke="#fff" stroke-width="5"/><line id="wire" stroke="#aa3b18" stroke-width="2" stroke-dasharray="6 3"/><circle id="p1" r="5" stroke="white" stroke-width="2" fill="#aa3b18"/><circle id="p2" r="5" stroke="white" stroke-width="2" fill="#aa3b18"/></svg>
+<button id="measure" hidden aria-pressed="false">Measure</button>
+<div class="tools" id="mode"><button>3D view</button><button>Roof off</button><button>Plan</button></div>
+<div id="north" aria-label="Approximate north"><b>N</b><svg viewBox="0 0 24 24"><path d="m12 1 8 21-8-4-8 4z" fill="#284235"/><path d="M12 1v17l8 4z" fill="#95a49a"/></svg></div>
+<div class="zooms"><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="pan" aria-label="Pan model" aria-pressed="false" title="Pan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m8 6 4-4 4 4m-4-4v20m4-4-4 4-4-4M6 8l-4 4 4 4m-4-4h20m-4-4 4 4-4 4"/></svg></button><button id="reset" title="Reset view" aria-label="Reset camera"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></svg></button></div>
+<div id="tip">Drag to rotate · Pinch or scroll to zoom</div><div id="scale"></div><div id="flag"></div>
+</div>
+<div id="views"></div></section>
+</main>
+<section class="gallery" id="renders" hidden><div id="photobar"></div><div class="image"><img id="photo" alt="Camino de la Cepa"><div id="comp" class="tools"><button>Listing</button><button>Concept</button></div></div><div class="legend"><div><small id="source"></small><h2 id="name"></h2></div><p id="caption"></p></div></section>
+<section class="paper" id="brief" hidden>
+<small>DESIGN BRIEF &nbsp; / &nbsp; CAMPANO</small><h1>Living between the pines</h1><p>Keep deliveries and office visitors at the gate. Save the quiet end of the plot for the house, dinners outdoors and swimming.</p>
+<article><h2>At the gate</h2><p>The full studio allows three workstations and a meeting area. Compare it with a shorter version to see how much garden it releases. Keep the 20 ft décor store and the existing 24 m² workshop close to the loading area. Check the delivery vehicle’s swept path before committing.</p><button data-goto="3">View the office</button></article>
+<article><h2>By the house</h2><p>Try the aerial and cadastral pool positions. The modelled gap runs from the south face of the house to the water. It excludes coping and assumes the house is fixed. The roof outline also differs in the aerial, so measure both before sizing the terrace.</p><button data-goto="0">Compare the pool</button></article>
+<article><h2>In the garden</h2><p>Keep the drive east of the pines and the practice strip separate from arrivals. Use the green for putting only until a specialist has checked containment, paths and neighbouring properties.</p><button data-goto="4">See the green</button></article>
+<article><h2>What needs measuring</h2><p>The candidate parcel is 4,229 m², about 243 m² smaller than advertised. Confirm the parcel, boundaries and permissions. Survey outside corners, floor levels, doors, walls and windows. Locate tree trunks, roots and services. The cutaway is one possible arrangement. To estimate a distance, switch to Plan and tap Measure, then choose two points. Measurements reflect the model only.</p><button data-goto="1">Explore the plot</button></article>
+<footer>Based on the 2 January 2027 Campano study for Matt &amp; Cara, using a simplified Catastro outline, PNOA aerial and listing photos. The sun study uses approximate solar time at 36.4° N, representative seasonal declinations and a flat site. The renders show earlier design ideas and stay fixed when the model changes. <a href="https://www.idealista.com/inmueble/113026013/" target="_blank" rel="noopener">View the listing</a></footer>
+</section>
+<section class="paper" id="cost" hidden><small>PROPOSAL &nbsp; / &nbsp; EUR</small><h1>Works budget</h1><p>Enter your own allowances or quotes, including IVA. Blank items are unpriced. Both office sizes keep their own budgets.</p><div class="budgetRef">The Campano study allows €39,100–€65,550 for outdoor works with reserve. Office and house work are separate. This worksheet is independent of the original estimates.</div><div id="money"></div><div class="total" id="summary"></div><footer id="saveNote">Figures stay in this browser on this device. These entries are for planning and exclude the property purchase.</footer></section>
+<script src="/compare/model.js"></script><script src="/compare/sites.js"></script><script src="/compare/garden.js"></script><script src="/compare/buildings.js"></script><script src="/compare/north.js"></script><script src="/compare/studio.js"></script></body></html>
